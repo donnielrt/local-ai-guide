@@ -436,7 +436,7 @@ Based on my exact hardware, help me set up the most capable AI agent I can reali
               <div>
                 <h3 style="margin: 0; font-size: 1.05rem;">The Exact Prep Given to Both Local Agents</h3>
                 <p style="margin: 0.15rem 0 0; color: var(--text-muted); font-size: 0.9rem;">
-                  Prompt pasted into both panes: <code>Read README.md and AGENTS.md, build the Council of AI Agents webapp, smoke-test it, and commit your work.</code>
+                  Prompt pasted into both panes: <code>Read README.md and AGENTS.md, build the Council of AI Agents webapp, run py_compile, and commit your work.</code>
                 </p>
               </div>
             </div>
@@ -453,13 +453,13 @@ Build a zero-dependency Council of AI Agents webapp:
 - API: GET /api/transcript, POST /api/round (sequential OpenAI-compatible chat calls),
   POST /api/message (lets humans or Gemini/Claude inject a live turn via curl).
 - Voice: Browser Web Speech API (speechSynthesis) with distinct voices + auto-poll.
-- Done: Smoke-test with curl, stop test server, and commit cleanly to Git.
+- Done: Verify with py_compile, commit cleanly to Git, and print the run command.
 
 # AGENTS.md (Local Agent Rules)
 1. Read README.md completely before writing code.
 2. Zero external packages — stdlib Python + vanilla HTML/CSS/JS only.
 3. Aim to finish and verify within 3-4 minutes.
-4. Smoke-test server.py locally with curl and free the port when done.
+4. Verify with py_compile (do not start background servers inside the sandbox).
 5. Make a clean Git commit; if asked to review the peer build, write REVIEW.md.</pre>
           </details>
         </div>
