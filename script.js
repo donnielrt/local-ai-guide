@@ -218,5 +218,89 @@
     });
   });
 
+  // Open Floor 7-minute countdown timer
+  const timerDisplay = document.getElementById("timerDisplay");
+  const timerToggleBtn = document.getElementById("timerToggleBtn");
+  const timerResetBtn = document.getElementById("timerResetBtn");
+  const timerMinusBtn = document.getElementById("timerMinusBtn");
+  const timerPlusBtn = document.getElementById("timerPlusBtn");
+
+  const DEFAULT_SECONDS = 7 * 60;
+  let remainingSeconds = DEFAULT_SECONDS;
+  let timerInterval = null;
+
+  function playChime() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.18);
+        osc.stop(ctx.currentTime + i * 0.18 + 0.52);
+      });
+    } catch { /* audio unavailable */ }
+  }
+
+  function renderTimer() {
+    if (!timerDisplay) return;
+    const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+    const secs = String(remainingSeconds % 60).padStart(2, "0");
+    timerDisplay.textContent = `${mins}:${secs}`;
+    timerDisplay.classList.toggle("warn", remainingSeconds > 0 && remainingSeconds <= 60);
+    timerDisplay.classList.toggle("done", remainingSeconds === 0);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    if (timerToggleBtn) timerToggleBtn.textContent = "Start";
+  }
+
+  timerToggleBtn?.addEventListener("click", () => {
+    if (timerInterval) {
+      stopTimer();
+      return;
+    }
+    if (remainingSeconds === 0) remainingSeconds = DEFAULT_SECONDS;
+    renderTimer();
+    timerToggleBtn.textContent = "Pause";
+    timerInterval = setInterval(() => {
+      if (remainingSeconds > 0) {
+        remainingSeconds -= 1;
+        renderTimer();
+        if (remainingSeconds === 0) {
+          stopTimer();
+          playChime();
+        }
+      }
+    }, 1000);
+  });
+
+  timerResetBtn?.addEventListener("click", () => {
+    stopTimer();
+    remainingSeconds = DEFAULT_SECONDS;
+    renderTimer();
+  });
+
+  timerMinusBtn?.addEventListener("click", () => {
+    remainingSeconds = Math.max(0, remainingSeconds - 60);
+    renderTimer();
+  });
+
+  timerPlusBtn?.addEventListener("click", () => {
+    remainingSeconds = Math.min(60 * 60, remainingSeconds + 60);
+    renderTimer();
+  });
+
+  renderTimer();
+
   updateUI(0);
 })();

@@ -23,10 +23,11 @@
       <a class="nav-link" href="#safety">Safety</a>
       <a class="nav-link" href="#live-build">Live Build</a>
       <a class="nav-link" href="#generals">Generals</a>
+      <a class="nav-link" href="#open-floor">Open Floor</a>
     </nav>
 
     <div class="topbar-controls">
-      <span class="slide-counter" id="slideCounter">1 / 8</span>
+      <span class="slide-counter" id="slideCounter">1 / 9</span>
       <button type="button" class="btn-ghost" id="tvModeBtn" aria-pressed="false" title="Larger text for living-room TV (shortcut: T)">TV Size</button>
     </div>
   </header>
@@ -500,10 +501,10 @@ Build a zero-dependency Council of AI Agents webapp:
       </div>
     </section>
 
-    <!-- 8. GENERALS + OPEN FLOOR -->
+    <!-- 8. GENERALS -->
     <section class="slide" id="generals" data-slide-index="8">
       <div class="slide-inner">
-        <div class="eyebrow">07 · Demo 2 &amp; Open Floor</div>
+        <div class="eyebrow">07 · Demo 2</div>
         <h2>Generals: Two Agents Playing Together</h2>
         <p class="lead">
           What happens when you split a real-time strategy game across two specialized AI agents — shown as a pre-recorded screencast.
@@ -524,11 +525,31 @@ Build a zero-dependency Council of AI Agents webapp:
             </p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 9. OPEN FLOOR + 7-MIN TIMER -->
+    <section class="slide" id="open-floor" data-slide-index="9">
+      <div class="slide-inner">
+        <div class="eyebrow teal">08 · Open Floor · ~7 Min Each</div>
+        <h2>Show &amp; Tell — Your Turn</h2>
+        <p class="lead">
+          <em>"What I built, what surprised me, what broke."</em> Small wins, weird experiments, and non-coding projects all count.
+        </p>
+
+        <div class="timer-card" aria-label="Show and Tell 7-minute timer">
+          <div class="timer-display" id="timerDisplay" aria-live="polite">07:00</div>
+          <div class="timer-controls">
+            <button type="button" class="btn-primary" id="timerToggleBtn">Start</button>
+            <button type="button" class="btn-secondary" id="timerResetBtn">Reset (7:00)</button>
+            <button type="button" class="btn-ghost" id="timerMinusBtn" title="Subtract 1 minute">-1m</button>
+            <button type="button" class="btn-ghost" id="timerPlusBtn" title="Add 1 minute">+1m</button>
+          </div>
+        </div>
 
         <div class="callout" style="margin-top: 1.5rem;">
-          <strong>Open Floor — Your turn (3 min each):</strong> <em>"What I built, what surprised me, what broke."</em>
-          &nbsp;·&nbsp;
-          Take-home docs: <a href="docs/quickstart.md">quickstart.md</a> · <a href="docs/starter-AGENTS.md">starter-AGENTS.md</a>
+          <strong>Take-home docs:</strong>
+          <a href="docs/quickstart.md">quickstart.md</a> · <a href="docs/starter-AGENTS.md">starter-AGENTS.md</a>
         </div>
       </div>
     </section>
