@@ -90,7 +90,7 @@
       badge: "Recommended: Cloud Agent",
       badgeClass: "verdict-badge cloud",
       specs: [
-        { label: "Coding & Real Agents", value: "Google Antigravity (cloud) — fast, reliable, zero local memory squeeze." },
+        { label: "Coding & Real Agents", value: "Google Antigravity, Claude Code, or Codex (cloud) — fast, reliable, zero local memory squeeze." },
         { label: "Local Sweet Spot", value: "Lightweight utilities like Whisper transcription, TTS, and quick local chat." },
         { label: "Optional Upgrade Path", value: "Point opencode or pi over SSH to a stronger desktop on your home LAN." }
       ],
@@ -107,7 +107,7 @@
       specs: [
         { label: "Easy Track", value: "Unsloth Studio (web UI at 127.0.0.1:8888) or Strata for tight-memory MoE streaming." },
         { label: "Advanced Track", value: "opencode or pi pointed at your local Unsloth / Strata OpenAI-compatible server." },
-        { label: "Hard 10% Pairing", value: "Use handoff.md so Antigravity or Claude reviews complex plans and diffs." }
+        { label: "Hard 10% Pairing", value: "Use handoff.md so Antigravity, Claude Code, or Codex reviews complex plans and diffs." }
       ],
       why:
         "Because MoE models only activate ~3B parameters per word, 16–24 GB of unified memory (or GPU + RAM streaming via Strata) lets you run Qwen4 35B-A3B at usable interactive speeds while keeping private documents completely offline.",
