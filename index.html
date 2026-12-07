@@ -21,11 +21,12 @@
       <a class="nav-link" href="#hardware">Hardware &amp; Stack</a>
       <a class="nav-link" href="#quickstart">Quickstart</a>
       <a class="nav-link" href="#safety">Safety</a>
-      <a class="nav-link" href="#show-and-tell">Show &amp; Tell</a>
+      <a class="nav-link" href="#live-build">Live Build</a>
+      <a class="nav-link" href="#generals">Generals</a>
     </nav>
 
     <div class="topbar-controls">
-      <span class="slide-counter" id="slideCounter">1 / 7</span>
+      <span class="slide-counter" id="slideCounter">1 / 8</span>
       <button type="button" class="btn-ghost" id="tvModeBtn" aria-pressed="false" title="Larger text for living-room TV (shortcut: T)">TV Size</button>
     </div>
   </header>
@@ -390,33 +391,108 @@ Based on my exact hardware, help me set up the most capable AI agent I can reali
       </div>
     </section>
 
-    <!-- 7. SHOW AND TELL -->
-    <section class="slide" id="show-and-tell" data-slide-index="7">
+    <!-- 7. LIVE BUILD -->
+    <section class="slide" id="live-build" data-slide-index="7">
       <div class="slide-inner">
-        <div class="eyebrow">06 · Live Demos &amp; Show &amp; Tell</div>
-        <h2>See It Live — Then Open Floor</h2>
+        <div class="eyebrow teal">06 · Live Demo 1</div>
+        <h2>Live Build: Flash Next vs. Qwen4</h2>
         <p class="lead">
-          Two real setups in action first — then the floor is yours. Small wins, weird experiments, and non-coding projects all count.
+          Four tmux panes, one shared Relay, and the exact same brief — watching two local models race to build a talking <em>Council of AI Agents</em> webapp while frontier agents prep and review.
         </p>
 
         <div class="grid-2">
           <div class="card teal-top">
-            <h3>⚔️ Live Build: Flash Next vs. Qwen4</h3>
-            <p>
-              Gemini &amp; Claude scaffold two clean repos over Relay; <strong>Flash Next (Nebu)</strong> and <strong>Qwen4 (Logos)</strong> race on the exact same brief to build a <em>Council of AI Agents</em> webapp, cross-review over Relay, and debate out loud with TTS.
-            </p>
+            <h3>The 4-Pane Flow</h3>
+            <ul>
+              <li><strong>Gemini + Claude (Frontier):</strong> talk over Relay, scaffold two clean Git repos, then debug &amp; review.</li>
+              <li><strong>Flash Next (Nebu · <code>:8101</code>) vs. Qwen4 (Logos · <code>:8102</code>):</strong> both get the exact same prompt and build in parallel.</li>
+              <li><strong>Cross-Review + Live Debate:</strong> compare both apps, have them review each other, then let the council debate out loud with TTS (plus a live frontier turn).</li>
+            </ul>
           </div>
 
           <div class="card accent-top">
-            <h3>🎮 Generals: Two Agents Playing Together</h3>
+            <h3>How Both Folders Were Prepped</h3>
+            <p style="margin-bottom: 0.65rem;">One script creates two clean, Git-initialized folders before either local model starts:</p>
+            <div class="code-box" style="margin-top: 0;">
+              <div class="code-box-header">
+                <span class="code-label">Workspace Layout</span>
+              </div>
+              <pre>demo/runs/
+├── nebu-fn/          # Flash Next · port 8101
+│   ├── .git/         # initial save point
+│   ├── README.md     # the app brief
+│   └── AGENTS.md     # house rules &amp; self-check
+└── logos-qwen4/      # Qwen4 35B-A3B · port 8102
+    ├── .git/
+    ├── README.md     # identical brief (port 8102)
+    └── AGENTS.md</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card" style="margin-top: 1.25rem;">
+          <div class="step-header">
+            <div class="step-title-wrap">
+              <div>
+                <h3 style="margin: 0; font-size: 1.05rem;">The Exact Prep Given to Both Local Agents</h3>
+                <p style="margin: 0.15rem 0 0; color: var(--text-muted); font-size: 0.9rem;">
+                  Prompt pasted into both panes: <code>Read README.md and AGENTS.md, build the Council of AI Agents webapp, smoke-test it, and commit your work.</code>
+                </p>
+              </div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="demo-brief-preview">Copy Brief</button>
+          </div>
+
+          <details class="agents-preview">
+            <summary>Inspect <code>README.md</code> brief &amp; <code>AGENTS.md</code> rules <span>(click to expand)</span></summary>
+            <pre id="demo-brief-preview"># README.md (Summary of Brief Given to Both Agents)
+Build a zero-dependency Council of AI Agents webapp:
+- Stack: Python 3 stdlib server.py + single self-contained index.html (no pip/npm).
+- Agents: Pre-configured with Flash Next (Nebu :8090/v1) and Qwen4 (Logos :11234/v1).
+- Protocol: Append-only council.jsonl transcript shared across rounds.
+- API: GET /api/transcript, POST /api/round (sequential OpenAI-compatible chat calls),
+  POST /api/message (lets humans or Gemini/Claude inject a live turn via curl).
+- Voice: Browser Web Speech API (speechSynthesis) with distinct voices + auto-poll.
+- Done: Smoke-test with curl, stop test server, and commit cleanly to Git.
+
+# AGENTS.md (Local Agent Rules)
+1. Read README.md completely before writing code.
+2. Zero external packages — stdlib Python + vanilla HTML/CSS/JS only.
+3. Aim to finish and verify within 3-4 minutes.
+4. Smoke-test server.py locally with curl and free the port when done.
+5. Make a clean Git commit; if asked to review the peer build, write REVIEW.md.</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. GENERALS + OPEN FLOOR -->
+    <section class="slide" id="generals" data-slide-index="8">
+      <div class="slide-inner">
+        <div class="eyebrow">07 · Demo 2 &amp; Open Floor</div>
+        <h2>Generals: Two Agents Playing Together</h2>
+        <p class="lead">
+          What happens when you split a real-time strategy game across two specialized AI agents — shown as a pre-recorded screencast.
+        </p>
+
+        <div class="grid-2">
+          <div class="card accent-top">
+            <h3>🧠 Prime (Commander / Strategy)</h3>
             <p>
-              <strong>Prime &amp; Macro</strong> coordinating strategy and execution in real time to play a game <em>(pre-recorded screencast)</em>.
+              Reads the big picture — scouting, economy priorities, attack timing, and overall game plan — and issues high-level orders rather than micro-clicking every unit.
+            </p>
+          </div>
+
+          <div class="card teal-top">
+            <h3>⚡ Macro (Execution / Operations)</h3>
+            <p>
+              Turns strategy into concrete build queues, unit production, and battlefield execution in real time — closing the feedback loop as the match evolves.
             </p>
           </div>
         </div>
 
         <div class="callout" style="margin-top: 1.5rem;">
-          <strong>Your turn (3 min each):</strong> <em>"What I built, what surprised me, what broke."</em>
+          <strong>Open Floor — Your turn (3 min each):</strong> <em>"What I built, what surprised me, what broke."</em>
           &nbsp;·&nbsp;
           Take-home docs: <a href="docs/quickstart.md">quickstart.md</a> · <a href="docs/starter-AGENTS.md">starter-AGENTS.md</a>
         </div>
