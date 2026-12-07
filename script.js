@@ -84,49 +84,49 @@
   // Hardware Tier Interactive Picker
   const tiers = {
     light: {
-      heading: "8–12 GB RAM Laptop — Cloud Agent + Local Utilities",
+      heading: "8–16 GB Mac or No-GPU / NPU PC — Cloud Agent + Local Utilities",
       summary:
         "Don't settle for a weak sub-25B coding model. Use a frontier cloud agent for real coding and agent work, or connect to a bigger box at home.",
       badge: "Recommended: Cloud Agent",
       badgeClass: "verdict-badge cloud",
       specs: [
         { label: "Coding & Real Agents", value: "Google Antigravity, Claude Code, or Codex (cloud) — fast, reliable, zero local memory squeeze." },
-        { label: "Local Sweet Spot", value: "Lightweight utilities like Whisper transcription, TTS, and quick local chat." },
+        { label: "Local Sweet Spot", value: "Lightweight utilities like Whisper transcription, TTS, and quick local chat (LM Studio)." },
         { label: "Optional Upgrade Path", value: "Point opencode or pi over SSH to a stronger desktop on your home LAN." }
       ],
       why:
-        "Capable coding agents start around the ~25B–35B MoE class (like Qwen4 35B-A3B). On 8–12 GB machines, offloading a 35B model from SSD is too slow for real agent loops, and shrinking down to a tiny model loses tool-calling reliability.",
-      upgrade: "Tip: Antigravity's bootstrap prompt checks this honestly and keeps you on cloud rather than installing a frustrating setup."
+        "Qwen4 35B-A3B needs ~17 GB at IQ3_XXS plus chat context, and macOS only lets the GPU wire ~2/3–3/4 of unified RAM (~11 GB on a 16 GB Mac). Intel integrated graphics and Copilot+ NPUs also don't run these agent models in today's tools.",
+      upgrade: "Tip: \"Fits\" = model weights + growing chat context + OS/Chrome. Keeping 8–16 GB laptops on cloud avoids quiet tool-calling failures."
     },
     mid: {
-      heading: "16–24 GB Unified Mac or 8–12 GB VRAM PC — Local MoE Streaming + Cloud Review",
+      heading: "24 GB Mac or 8–12 GB VRAM + 32 GB System RAM PC — Local MoE + Cloud Review",
       summary:
-        "You cross the threshold into real local Qwen4 35B-A3B agents using MoE expert streaming, paired with a cloud reviewer for tough bugs.",
+        "You cross the threshold into real local Qwen4 35B-A3B agents via 3-bit quants or CPU expert offload, paired with a cloud reviewer for tough bugs.",
       badge: "Recommended: Local MoE + Cloud",
       badgeClass: "verdict-badge hybrid",
       specs: [
-        { label: "Easy Track", value: "Unsloth Studio (web UI at 127.0.0.1:8888) or Strata for tight-memory MoE streaming." },
-        { label: "Advanced Track", value: "opencode or pi pointed at your local Unsloth / Strata OpenAI-compatible server." },
+        { label: "Easy Track", value: "LM Studio (Mac MLX/GGUF + Windows Vulkan & 1-click \"Force Expert Weights onto CPU\") or Unsloth Studio." },
+        { label: "Advanced Track", value: "opencode or pi pointed at LM Studio / llama.cpp (--n-cpu-moe) — or Strata CLI for tight-memory experiments." },
         { label: "Hard 10% Pairing", value: "Use handoff.md so Antigravity, Claude Code, or Codex reviews complex plans and diffs." }
       ],
       why:
-        "Because MoE models only activate ~3B parameters per word, 16–24 GB of unified memory (or GPU + RAM streaming via Strata) lets you run Qwen4 35B-A3B at usable interactive speeds while keeping private documents completely offline.",
-      upgrade: "Tip: Let Antigravity pick the compressed size (quant) automatically and ask before any download over 5 GB."
+        "On a 24 GB Mac (~16–18 GB usable GPU memory), Qwen4 35B-A3B fits at 3-bit with short context (close Chrome first!). On an 8–12 GB VRAM gaming PC, 32 GB+ system RAM lets LM Studio or llama.cpp offload sparse MoE experts to CPU cleanly.",
+      upgrade: "Tip: Free ~40 GB of disk space first, and stick to official, Unsloth, or lmstudio-community model uploads."
     },
     pro: {
-      heading: "32–64 GB+ Unified Mac or 16–24 GB+ VRAM GPU — Full-Speed Local Agent",
+      heading: "32–48 GB+ Unified Mac or 16–24 GB+ VRAM GPU — Full-Speed Local Agent",
       summary:
-        "Plenty of fast memory for Qwen4 35B-A3B — and Qwen3.8 Flash Next on higher-memory rigs — with generous context windows. Local becomes your everyday default.",
+        "32 GB Macs run Qwen4 35B-A3B IQ4_XS cleanly; 48 GB+ Macs and 24 GB+ VRAM GPUs are the comfortable everyday local zone (and step up to Qwen3.8 Flash Next on big rigs).",
       badge: "Recommended: Local by Default",
       badgeClass: "verdict-badge",
       specs: [
-        { label: "Inference Engine", value: "Unsloth Studio or llama.cpp running Qwen4 35B-A3B or Qwen3.8 Flash Next in high-quality quants." },
-        { label: "Agent Harness", value: "opencode or pi in your terminal with full tool calling and fast tokens/sec." },
+        { label: "Inference Engine", value: "LM Studio, Unsloth Studio, or llama.cpp running Qwen4 35B-A3B (IQ4_XS) or Qwen3.8 Flash Next." },
+        { label: "Agent Harness", value: "opencode or pi in your terminal with full tool calling and snappy 30+ tok/s loops." },
         { label: "Frontier Reserve", value: "Reach for cloud only on huge multi-file refactors or subtle architectural debugging." }
       ],
       why:
-        "The model weights and a long working context fit comfortably in high-bandwidth memory without swapping to disk. That gives you snappy feedback loops, $0 marginal cost, and complete privacy.",
-      upgrade: "Tip: You can also expose this box over your LAN/SSH so any lighter laptop in your house shares the same fast local model."
+        "Weights plus a generous working context fit in high-bandwidth memory without swapping (note: a 16 GB GPU still offloads some MoE experts to RAM; 24 GB VRAM holds IQ4_XS natively). That gives $0 marginal cost and full privacy.",
+      upgrade: "Tip: Expose this box over SSH/Tailscale (bound to 127.0.0.1) so any thin laptop in your house shares the same fast local model."
     },
     homebox: {
       heading: "Dedicated Home Box — Shared Local Server for Every Device",

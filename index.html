@@ -250,7 +250,7 @@
               <div class="model-bar-total" style="width: 44%;">
                 <div class="model-bar-active" style="width: 14%;"></div>
               </div>
-              <span class="model-bar-tag">35B total · 3B active · 16–24 GB+</span>
+              <span class="model-bar-tag">35B total · 3B active · 24 GB+ Mac or GPU + 32 GB RAM</span>
             </div>
           </div>
 
@@ -283,7 +283,7 @@
           <div class="card teal-top">
             <h3>Qwen4 35B-A3B <span style="color: var(--teal); font-size: 0.85rem; font-weight: 500;">· Everyday Sweet Spot</span></h3>
             <ul>
-              <li><strong>Fits normal hardware:</strong> 16–24 GB+ Macs and 8–12 GB VRAM PCs via MoE streaming.</li>
+              <li><strong>Fits normal hardware:</strong> 24 GB+ Macs (32–48 GB+ comfortable) or 8–12 GB VRAM PCs with 32 GB+ system RAM.</li>
               <li><strong>Multimodal &amp; omnimodal:</strong> Vision (screenshots, PDFs) and emerging native audio-in; more Qwen4 sizes dropping soon.</li>
             </ul>
           </div>
@@ -298,7 +298,7 @@
         </div>
 
         <div class="callout">
-          <strong>Why big models fit now:</strong> Sparse <em>Mixture of Experts</em> wakes only a tiny slice per word, and automatic compression ("quants") shrinks weights like JPEG quality — <strong>Antigravity, Unsloth Studio, and Strata</strong> pick the right size automatically.
+          <strong>Why big models fit now:</strong> Sparse <em>Mixture of Experts</em> wakes only a tiny slice per word, and automatic compression ("quants") shrinks weights like JPEG quality — <strong>Antigravity, LM Studio, and Unsloth Studio</strong> pick the right size automatically. <em>Speed guide:</em> 10+ tok/s is readable, 30+ feels snappy; first load takes a minute.
         </div>
       </div>
     </section>
@@ -315,11 +315,11 @@
         <div class="grid-3" style="margin-bottom: 1.5rem;">
           <div class="card subtle" style="padding: 1rem 1.15rem;">
             <h3 style="font-size: 1rem; margin-bottom: 0.3rem;">Easy Track</h3>
-            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);"><strong>Unsloth Studio</strong> (browser UI at <code>127.0.0.1:8888</code>) or <strong>Antigravity / Claude Code / Codex</strong> — zero manual config.</p>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);"><strong>LM Studio</strong> (most polished Mac/Windows GUI, 1-click local API &amp; Vulkan) or <strong>Unsloth Studio</strong> (<code>127.0.0.1:8888</code>) — zero terminal required.</p>
           </div>
           <div class="card subtle" style="padding: 1rem 1.15rem;">
             <h3 style="font-size: 1rem; margin-bottom: 0.3rem;">Advanced Track</h3>
-            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);"><strong><code>opencode</code></strong> or <strong><code>pi</code></strong> pointed at the exact same local endpoint (swap one URL to go cloud).</p>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);"><strong><code>opencode</code></strong> or <strong><code>pi</code></strong> pointed at your local LM Studio / Unsloth / <code>llama.cpp</code> endpoint (or <code>Strata</code> for tight-memory CLI experiments).</p>
           </div>
           <div class="card subtle" style="padding: 1rem 1.15rem;">
             <h3 style="font-size: 1rem; margin-bottom: 0.3rem;">Local + Frontier Pairing</h3>
@@ -329,19 +329,19 @@
 
         <div class="tier-tabs" role="tablist" aria-label="Hardware tiers">
           <button type="button" class="tier-tab active" role="tab" aria-selected="true" data-tier="light">
-            <span class="tier-ram">8–12 GB RAM</span>
-            <span class="tier-title">Thin &amp; Light Laptop</span>
-            <span class="tier-sub">Base MacBook Air / standard PC</span>
+            <span class="tier-ram">8–16 GB Mac / No-GPU PC</span>
+            <span class="tier-title">Thin Laptop or NPU PC</span>
+            <span class="tier-sub">Base Air, Intel iGPU, Copilot+ NPU</span>
           </button>
           <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier="mid">
-            <span class="tier-ram">16–24 GB Unified / 8–12 GB VRAM</span>
+            <span class="tier-ram">24 GB Mac · 8–12 GB VRAM + 32 GB RAM</span>
             <span class="tier-title">Mid-Range Mac or Gaming PC</span>
-            <span class="tier-sub">MacBook Pro / RTX 3060–4070</span>
+            <span class="tier-sub">24 GB MacBook · RTX / AMD + 32 GB RAM</span>
           </button>
           <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier="pro">
-            <span class="tier-ram">32–64 GB+ Unified / 16–24 GB+ VRAM</span>
+            <span class="tier-ram">32–48 GB+ Mac · 16–24 GB+ VRAM</span>
             <span class="tier-title">Pro Laptop or Desktop GPU</span>
-            <span class="tier-sub">M-Pro/Max / RTX 3090–4090–5090</span>
+            <span class="tier-sub">32 GB works, 48 GB+ comfy · RTX 3090–5090</span>
           </button>
           <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier="homebox">
             <span class="tier-ram">Dedicated Home Box</span>
@@ -353,7 +353,7 @@
         <div class="tier-detail" id="tierDetail" role="tabpanel" aria-live="polite">
           <div class="tier-detail-header">
             <div>
-              <h3 id="tierHeading" style="margin: 0; font-size: 1.35rem;">8–12 GB RAM Laptop — Cloud Agent + Local Utilities</h3>
+              <h3 id="tierHeading" style="margin: 0; font-size: 1.35rem;">8–16 GB Mac / No-GPU PC — Cloud Agent + Local Utilities</h3>
               <p id="tierSummary" style="margin: 0.25rem 0 0; color: var(--text-muted);">
                 Don't settle for a weak sub-25B coding model. Use a frontier cloud agent for real work, or point your laptop at a bigger machine at home.
               </p>
@@ -370,6 +370,13 @@
               <p id="tierUpgrade" style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-dim);"></p>
             </div>
           </div>
+        </div>
+
+        <div class="callout" style="margin-top: 1.25rem;">
+          <strong>Platform gotchas:</strong>
+          <strong>Disk:</strong> free ~40 GB first (models are 15–35 GB). &nbsp;·&nbsp;
+          <strong>Mac:</strong> close Chrome before loading (frees ~3 GB). &nbsp;·&nbsp;
+          <strong>Windows:</strong> NVIDIA (CUDA) is smoothest; AMD uses Vulkan in LM Studio; Copilot+ NPUs don't run these models yet.
         </div>
       </div>
     </section>
@@ -392,7 +399,7 @@
                 <div>
                   <h3 style="margin: 0;">Install Your Bootstrap Agent (Antigravity — or Claude Code / Codex)</h3>
                   <p style="margin: 0.15rem 0 0; color: var(--text-muted); font-size: 0.93rem;">
-                    Desktop App (easiest): download <code>.dmg</code> or <code>.exe</code> at
+                    Desktop App (easiest — avoids Windows Defender / PowerShell warnings): download <code>.dmg</code> or <code>.exe</code> at
                     <a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google/download</a> (or use <strong>Claude Code</strong> / <strong>Codex</strong> if you already have a subscription) — or install the <code>agy</code> CLI:
                   </p>
                 </div>
@@ -437,12 +444,12 @@
                 <span class="code-label">Bootstrap Prompt · Paste into Antigravity, Claude Code, or Codex</span>
                 <button type="button" class="copy-btn" data-copy-target="bootstrap-prompt">Copy Prompt</button>
               </div>
-              <pre id="bootstrap-prompt">Inspect my machine's OS, CPU/chip, total RAM, GPU/VRAM, and free disk space.
+              <pre id="bootstrap-prompt">Inspect my machine's OS, CPU/chip, total RAM, GPU/VRAM, and free disk space (check I have ~40 GB free before any big download).
 Based on my exact hardware, help me set up the most capable AI agent I can realistically run:
-1. Check whether my machine can run Qwen3.8 Flash Next (if I have high memory/VRAM) or Qwen4 35B-A3B at usable speed — using Unsloth Studio or Strata (which streams sparse MoE experts across RAM/GPU/SSD for tight-memory Macs and PCs). If my hardware can't run a ~25B+ model well, tell me honestly and keep me on a cloud agent instead of a weak tiny model.
-2. If local is feasible, install my chosen track:
-   - Easy track: Unsloth Studio (auto-optimizes for Apple Silicon / NVIDIA / CPU and gives me a local web UI at http://127.0.0.1:8888) or Strata.
-   - Advanced track: Unsloth Studio / Strata / llama.cpp serving a local OpenAI-compatible endpoint, connected to opencode or pi (for power-user config) talking to that same local model.
+1. Check whether my machine can run Qwen3.8 Flash Next (high-memory workstation/GPU) or Qwen4 35B-A3B (needs 24 GB+ Mac or 8-12 GB VRAM + 32 GB+ system RAM with expert offload). Remember macOS only wires ~2/3-3/4 of unified RAM to the GPU, and "fits" means weights + chat context + OS. If my hardware (e.g. 8-16 GB Mac, Intel iGPU, or Copilot+ NPU) can't run a ~25B+ model well, tell me honestly and keep me on a cloud agent instead of a weak tiny model.
+2. If local is feasible, install my chosen track using official, Unsloth, or lmstudio-community model uploads only:
+   - Easy track: LM Studio (Mac/Windows GUI with MLX/GGUF, Vulkan for AMD, 1-click expert-to-CPU offload, and local API server) or Unsloth Studio (local web UI at http://127.0.0.1:8888).
+   - Advanced track: LM Studio / Unsloth Studio / llama.cpp serving a local OpenAI-compatible endpoint (or Strata CLI for tight-memory experiments), connected to opencode or pi.
 3. Pick the right compressed size ("quant") for my machine automatically, ask before any download over 5 GB, then run a quick smoke test and show tokens/sec.</pre>
             </div>
           </div>
@@ -525,7 +532,8 @@ Based on my exact hardware, help me set up the most capable AI agent I can reali
         </div>
 
         <div class="callout" style="margin-top: 1.5rem;">
-          <strong>Default sandbox for 90% of beginners:</strong> keep projects in one folder (<code>~/ai-projects/</code>) with your agent's built-in sandbox &amp; approvals on. Power users doing untrusted work can step up to Docker/WSL2 or a separate OS user/VM.
+          <strong>Default sandbox for 90% of beginners:</strong> keep projects in one folder (<code>~/ai-projects/</code>) with your agent's built-in sandbox &amp; approvals on.
+          <strong>Local ≠ automatically private:</strong> bind local servers to <code>127.0.0.1</code> (never <code>0.0.0.0</code> on public Wi-Fi), stick to official / <code>unsloth</code> / <code>lmstudio-community</code> uploads, and remember a cloud harness on a local model still touches the cloud.
         </div>
       </div>
     </section>
