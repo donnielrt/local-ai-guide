@@ -222,61 +222,91 @@
           Skip the leaderboard noise. Memory holds the model's <strong>total knowledge</strong>; the <strong>active slice</strong> controls speed. Here's how the real options stack up:
         </p>
 
-        <div class="model-viz" aria-label="Visual comparison of Artificial Analysis Intelligence Index v5 scores versus model size and hardware">
-          <div class="model-viz-legend">
-            <span><i class="swatch active"></i> <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis Intelligence Index (v5)</a> · score out of ~65</span>
-            <span><i class="swatch total"></i> Local open-weights vs. giant open vs. frontier cloud</span>
+        <div class="viz-panel" aria-label="2D scatter chart comparing Hardware Needed vs Artificial Analysis Intelligence Index v5">
+          <div class="model-viz-legend" style="margin-bottom: 0.75rem;">
+            <span><strong>Size / Hardware vs. Intelligence</strong> · <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis Index (v5)</a></span>
+            <span><i class="swatch active"></i> Home sweet spot (local)</span>
           </div>
 
-          <div class="model-bar-row">
-            <div class="model-bar-label">
-              <strong>Qwen4 35B-A3B</strong>
-              <span>Open · 35B total / 3B active</span>
-            </div>
-            <div class="model-bar-track">
-              <div class="model-bar-total" style="width: 39%;">
-                <div class="model-bar-active" style="width: 100%;"></div>
-              </div>
-              <span class="model-bar-tag"><strong>AA ~25</strong> · 24 GB+ Mac or GPU + 32 GB RAM</span>
-            </div>
-          </div>
+          <svg viewBox="0 0 920 340" class="agent-svg" role="img" aria-labelledby="modelChartTitle">
+            <title id="modelChartTitle">Hardware Needed versus Artificial Analysis Intelligence Index v5: Qwen4 35B-A3B (25) and Qwen3.8 Flash Next (28-29) sit in the home sweet spot, giant open models (32) need server racks for +3-4 points, and frontier cloud models score 55-62.</title>
 
-          <div class="model-bar-row">
-            <div class="model-bar-label">
-              <strong>Qwen3.8 Flash Next</strong>
-              <span>Open · workstation MoE</span>
-            </div>
-            <div class="model-bar-track">
-              <div class="model-bar-total accent" style="width: 45%;">
-                <div class="model-bar-active accent" style="width: 100%;"></div>
-              </div>
-              <span class="model-bar-tag"><strong>AA ~28–29</strong> · high-RAM / multi-GPU home box</span>
-            </div>
-          </div>
+            <!-- Grid lines (Y: 0, 20, 40, 60) -->
+            <g stroke="#243044" stroke-width="1" stroke-dasharray="4 4">
+              <line x1="76" y1="275" x2="880" y2="275" />
+              <line x1="76" y1="205" x2="880" y2="205" />
+              <line x1="76" y1="135" x2="880" y2="135" />
+              <line x1="76" y1="65" x2="880" y2="65" />
+            </g>
 
-          <div class="model-bar-row">
-            <div class="model-bar-label">
-              <strong>DeepSeek V4 / GLM-5</strong>
-              <span>Open · giant cluster MoE</span>
-            </div>
-            <div class="model-bar-track">
-              <div class="model-bar-total" style="width: 50%; background: rgba(148, 163, 184, 0.25); border-color: rgba(148, 163, 184, 0.55);">
-                <div class="model-bar-active" style="width: 100%; background: #94a3b8;"></div>
-              </div>
-              <span class="model-bar-tag"><strong>AA ~32</strong> · server-rack weights (only +3–4 pts)</span>
-            </div>
-          </div>
+            <!-- Axes -->
+            <line x1="76" y1="35" x2="76" y2="275" stroke="#475569" stroke-width="1.5" />
+            <line x1="76" y1="275" x2="880" y2="275" stroke="#475569" stroke-width="1.5" />
 
-          <div class="model-bar-row">
-            <div class="model-bar-label">
-              <strong>Gemini 4 · Opus 5.5 · GPT-6.2</strong>
-              <span>Frontier cloud (max effort)</span>
-            </div>
-            <div class="model-bar-track">
-              <div class="model-bar-total cloud" style="width: 96%;"></div>
-              <span class="model-bar-tag"><strong>AA ~55–62</strong> · the hard 10% (cloud API)</span>
-            </div>
-          </div>
+            <!-- Y-axis labels -->
+            <g fill="#94a3b8" font-size="12" text-anchor="end">
+              <text x="64" y="279">0</text>
+              <text x="64" y="209">20</text>
+              <text x="64" y="139">40</text>
+              <text x="64" y="69">60</text>
+            </g>
+            <text x="22" y="160" fill="#94a3b8" font-size="12" font-weight="700" transform="rotate(-90 22 160)" text-anchor="middle" letter-spacing="0.8">AA INTELLIGENCE INDEX (v5)</text>
+
+            <!-- X-axis tier labels -->
+            <g fill="#94a3b8" font-size="12" text-anchor="middle">
+              <text x="155" y="298">8–16 GB</text>
+              <text x="155" y="314" font-size="11" fill="#64748b">Thin Laptop</text>
+
+              <text x="330" y="298">24 GB+ Mac / Mid GPU</text>
+              <text x="330" y="314" font-size="11" fill="#64748b">+ 32 GB RAM</text>
+
+              <text x="505" y="298">48 GB+ / Multi-GPU</text>
+              <text x="505" y="314" font-size="11" fill="#64748b">Home Workstation</text>
+
+              <text x="670" y="298">Server Rack</text>
+              <text x="670" y="314" font-size="11" fill="#64748b">Giant Open Weights</text>
+
+              <text x="820" y="298">Frontier Cloud</text>
+              <text x="820" y="314" font-size="11" fill="#64748b">API / Subscription</text>
+            </g>
+
+            <!-- Home Sweet Spot Highlight Zone -->
+            <rect x="255" y="145" width="320" height="110" rx="16" fill="rgba(45, 212, 191, 0.08)" stroke="rgba(45, 212, 191, 0.45)" stroke-width="1.5" stroke-dasharray="6 4" />
+            <text x="415" y="244" text-anchor="middle" fill="#2dd4bf" font-size="11.5" font-weight="700" letter-spacing="0.8">HOME SWEET SPOT · $0 MARGINAL COST</text>
+
+            <!-- Connecting trend curve -->
+            <path d="M 155 240 Q 250 198 330 188 T 505 175 T 670 163 Q 750 140 820 68" fill="none" stroke="rgba(148, 163, 184, 0.35)" stroke-width="2" stroke-dasharray="5 5" />
+
+            <!-- 1. Small Local (<14B) -->
+            <circle cx="155" cy="240" r="9" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="155" y="220" text-anchor="middle" fill="#cbd5e1" font-size="12.5" font-weight="600">Small (&lt;14B)</text>
+            <text x="155" y="262" text-anchor="middle" fill="#94a3b8" font-size="11">Chat &amp; voice only</text>
+
+            <!-- 2. Qwen4 35B-A3B (AA ~25) -->
+            <circle cx="330" cy="188" r="18" fill="rgba(45, 212, 191, 0.22)" stroke="#2dd4bf" stroke-width="2" />
+            <circle cx="330" cy="188" r="6" fill="#2dd4bf" />
+            <text x="330" y="162" text-anchor="middle" fill="#5eead4" font-size="13.5" font-weight="700">Qwen4 35B-A3B</text>
+            <text x="330" y="220" text-anchor="middle" fill="#99f6e4" font-size="11.5" font-weight="600">AA ~25 · 3B active</text>
+
+            <!-- 3. Qwen3.8 Flash Next (AA ~28-29) -->
+            <circle cx="505" cy="175" r="22" fill="rgba(167, 139, 250, 0.22)" stroke="#a78bfa" stroke-width="2" />
+            <circle cx="505" cy="175" r="8" fill="#a78bfa" />
+            <text x="505" y="145" text-anchor="middle" fill="#c4b5fd" font-size="13.5" font-weight="700">Qwen3.8 Flash Next</text>
+            <text x="505" y="211" text-anchor="middle" fill="#ddd6fe" font-size="11.5" font-weight="600">AA ~28–29 · Daily driver</text>
+
+            <!-- 4. DeepSeek V4 / GLM-5 (AA ~32) -->
+            <circle cx="670" cy="163" r="16" fill="rgba(148, 163, 184, 0.2)" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="670" y="138" text-anchor="middle" fill="#cbd5e1" font-size="12.5" font-weight="600">DeepSeek V4 / GLM-5</text>
+            <text x="670" y="193" text-anchor="middle" fill="#94a3b8" font-size="11">AA ~32 (+3–4 pts)</text>
+
+            <!-- 5. Frontier Cloud Cluster (AA 55-62) -->
+            <rect x="748" y="34" width="144" height="72" rx="14" fill="rgba(56, 189, 248, 0.1)" stroke="rgba(56, 189, 248, 0.5)" stroke-width="1.5" />
+            <circle cx="792" cy="82" r="7" fill="#38bdf8" />
+            <circle cx="822" cy="70" r="7" fill="#818cf8" />
+            <circle cx="852" cy="58" r="7" fill="#34d399" />
+            <text x="820" y="25" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Frontier Cloud (AA 55–62)</text>
+            <text x="820" y="100" text-anchor="middle" fill="#bae6fd" font-size="11">Gemini 4 · Opus 5.5 · GPT-6.2</text>
+          </svg>
         </div>
 
         <div class="grid-2" style="margin-top: 1.25rem;">
