@@ -1,0 +1,222 @@
+(() => {
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+  const slideCounter = document.getElementById("slideCounter");
+  const progressFill = document.getElementById("progressFill");
+  const prevBtn = document.getElementById("prevSlideBtn");
+  const nextBtn = document.getElementById("nextSlideBtn");
+  const tvModeBtn = document.getElementById("tvModeBtn");
+
+  let currentSlideIndex = 0;
+
+  function updateUI(index) {
+    currentSlideIndex = Math.max(0, Math.min(index, slides.length - 1));
+    const currentSlide = slides[currentSlideIndex];
+    const id = currentSlide.id;
+
+    if (slideCounter) {
+      slideCounter.textContent = `${currentSlideIndex + 1} / ${slides.length}`;
+    }
+
+    if (progressFill) {
+      const pct = ((currentSlideIndex + 1) / slides.length) * 100;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    navLinks.forEach((link) => {
+      const isMatch = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("active", isMatch);
+    });
+  }
+
+  function goToSlide(index) {
+    const clamped = Math.max(0, Math.min(index, slides.length - 1));
+    slides[clamped].scrollIntoView({ behavior: "smooth", block: "start" });
+    updateUI(clamped);
+  }
+
+  // Track active slide on scroll
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible.length > 0) {
+        const idx = slides.indexOf(visible[0].target);
+        if (idx !== -1) updateUI(idx);
+      }
+    },
+    { threshold: [0.35, 0.6] }
+  );
+
+  slides.forEach((slide) => observer.observe(slide));
+
+  // Dock buttons
+  prevBtn?.addEventListener("click", () => goToSlide(currentSlideIndex - 1));
+  nextBtn?.addEventListener("click", () => goToSlide(currentSlideIndex + 1));
+
+  // TV Mode toggle
+  function toggleTvMode() {
+    const active = document.body.classList.toggle("tv-mode");
+    tvModeBtn?.setAttribute("aria-pressed", String(active));
+  }
+
+  tvModeBtn?.addEventListener("click", toggleTvMode);
+
+  // Keyboard navigation (ignore when typing in inputs/buttons)
+  document.addEventListener("keydown", (e) => {
+    const tag = e.target?.tagName?.toLowerCase();
+    if (tag === "input" || tag === "textarea" || e.metaKey || e.ctrlKey || e.altKey) {
+      return;
+    }
+
+    if (e.key === "ArrowRight" || e.key === "PageDown") {
+      e.preventDefault();
+      goToSlide(currentSlideIndex + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      goToSlide(currentSlideIndex - 1);
+    } else if (e.key === "t" || e.key === "T") {
+      toggleTvMode();
+    }
+  });
+
+  // Hardware Tier Interactive Picker
+  const tiers = {
+    light: {
+      heading: "8–12 GB RAM Laptop — Cloud Agent + Local Utilities",
+      summary:
+        "Don't settle for a weak sub-25B coding model. Use a frontier cloud agent for real coding and agent work, or connect to a bigger box at home.",
+      badge: "Recommended: Cloud Agent",
+      badgeClass: "verdict-badge cloud",
+      specs: [
+        { label: "Coding & Real Agents", value: "Google Antigravity (cloud) — fast, reliable, zero local memory squeeze." },
+        { label: "Local Sweet Spot", value: "Lightweight utilities like Whisper transcription, TTS, and quick local chat." },
+        { label: "Optional Upgrade Path", value: "Point opencode or pi over SSH to a stronger desktop on your home LAN." }
+      ],
+      why:
+        "Capable coding agents start around the ~25B–35B MoE class (like Qwen4 35B-A3B). On 8–12 GB machines, offloading a 35B model from SSD is too slow for real agent loops, and shrinking down to a tiny model loses tool-calling reliability.",
+      upgrade: "Tip: Antigravity's bootstrap prompt checks this honestly and keeps you on cloud rather than installing a frustrating setup."
+    },
+    mid: {
+      heading: "16–24 GB Unified Mac or 8–12 GB VRAM PC — Local MoE Streaming + Cloud Review",
+      summary:
+        "You cross the threshold into real local Qwen4 35B-A3B agents using MoE expert streaming, paired with a cloud reviewer for tough bugs.",
+      badge: "Recommended: Local MoE + Cloud",
+      badgeClass: "verdict-badge hybrid",
+      specs: [
+        { label: "Easy Track", value: "Unsloth Studio (web UI at 127.0.0.1:8888) or Strata for tight-memory MoE streaming." },
+        { label: "Advanced Track", value: "opencode or pi pointed at your local Unsloth / Strata OpenAI-compatible server." },
+        { label: "Hard 10% Pairing", value: "Use handoff.md so Antigravity or Claude reviews complex plans and diffs." }
+      ],
+      why:
+        "Because MoE models only activate ~3B parameters per word, 16–24 GB of unified memory (or GPU + RAM streaming via Strata) lets you run Qwen4 35B-A3B at usable interactive speeds while keeping private documents completely offline.",
+      upgrade: "Tip: Let Antigravity pick the compressed size (quant) automatically and ask before any download over 5 GB."
+    },
+    pro: {
+      heading: "32–64 GB+ Unified Mac or 16–24 GB+ VRAM GPU — Full-Speed Local Agent",
+      summary:
+        "Plenty of fast memory for Qwen4 35B-A3B and larger models with generous context windows — local becomes your everyday default.",
+      badge: "Recommended: Local by Default",
+      badgeClass: "verdict-badge",
+      specs: [
+        { label: "Inference Engine", value: "Unsloth Studio or llama.cpp running Qwen4 35B-A3B+ in high-quality quants." },
+        { label: "Agent Harness", value: "opencode or pi in your terminal with full tool calling and fast tokens/sec." },
+        { label: "Frontier Reserve", value: "Reach for cloud only on huge multi-file refactors or subtle architectural debugging." }
+      ],
+      why:
+        "The model weights and a long working context fit comfortably in high-bandwidth memory without swapping to disk. That gives you snappy feedback loops, $0 marginal cost, and complete privacy.",
+      upgrade: "Tip: You can also expose this box over your LAN/SSH so any lighter laptop in your house shares the same fast local model."
+    },
+    homebox: {
+      heading: "Dedicated Home Box — Shared Local Server for Every Device",
+      summary:
+        "Run the heavy model once on a desktop or workstation, and drive it from any thin laptop on your couch over LAN or an SSH tunnel.",
+      badge: "Recommended: Local Server + Thin Clients",
+      badgeClass: "verdict-badge",
+      specs: [
+        { label: "Server (Home Box)", value: "Always-on Unsloth Studio / llama.cpp serving Qwen4 35B-A3B+ on your LAN." },
+        { label: "Clients (Any Laptop)", value: "Even an 8 GB MacBook Air runs opencode, pi, or the web UI at full desktop speed." },
+        { label: "Security Boundary", value: "Bind to localhost + SSH port forwarding (or Tailscale) — never expose raw ports to the internet." }
+      ],
+      why:
+        "Every inference engine speaks the same OpenAI-compatible HTTP API. Separating where the model runs from where you type gives every lightweight device workstation-grade local AI.",
+      upgrade: "Tip: Changing one base URL in opencode or pi switches seamlessly between your home server and a cloud provider."
+    }
+  };
+
+  const tierTabs = Array.from(document.querySelectorAll(".tier-tab"));
+  const tierHeading = document.getElementById("tierHeading");
+  const tierSummary = document.getElementById("tierSummary");
+  const tierBadge = document.getElementById("tierBadge");
+  const tierSpecs = document.getElementById("tierSpecs");
+  const tierWhy = document.getElementById("tierWhy");
+  const tierUpgrade = document.getElementById("tierUpgrade");
+
+  function renderTier(key) {
+    const data = tiers[key];
+    if (!data) return;
+
+    tierTabs.forEach((tab) => {
+      const active = tab.dataset.tier === key;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+    if (tierHeading) tierHeading.textContent = data.heading;
+    if (tierSummary) tierSummary.textContent = data.summary;
+    if (tierBadge) {
+      tierBadge.textContent = data.badge;
+      tierBadge.className = data.badgeClass;
+    }
+    if (tierSpecs) {
+      tierSpecs.innerHTML = data.specs
+        .map((s) => `<li><strong>${s.label}</strong>${s.value}</li>`)
+        .join("");
+    }
+    if (tierWhy) tierWhy.textContent = data.why;
+    if (tierUpgrade) tierUpgrade.textContent = data.upgrade;
+  }
+
+  tierTabs.forEach((tab) => {
+    tab.addEventListener("click", () => renderTier(tab.dataset.tier));
+  });
+
+  renderTier("light");
+
+  // Copy buttons
+  const copyButtons = Array.from(document.querySelectorAll(".copy-btn"));
+  copyButtons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetId = btn.dataset.copyTarget;
+      const el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+
+      const text = el.textContent.trim();
+      const originalLabel = btn.textContent;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = originalLabel;
+          btn.classList.remove("copied");
+        }, 1800);
+      } catch {
+        // Fallback for file:// or restricted clipboard contexts
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = "Selected";
+        setTimeout(() => {
+          btn.textContent = originalLabel;
+        }, 1800);
+      }
+    });
+  });
+
+  updateUI(0);
+})();
