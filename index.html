@@ -58,7 +58,7 @@
           </div>
           <div class="meta-pill-card">
             <div class="meta-label">Recommended Models</div>
-            <div class="meta-value">Flash Next (big rigs) · Qwen4 35B-A3B (everyday floor)</div>
+            <div class="meta-value">Qwen3.8 Flash Next (big rigs) · Qwen4 35B-A3B (everyday floor)</div>
           </div>
           <div class="meta-pill-card">
             <div class="meta-label">Take-Home Setup</div>
@@ -146,14 +146,14 @@
           </div>
 
           <div class="card accent-top">
-            <h3>Flash Next <span style="color: var(--accent); font-size: 0.85rem; font-weight: 500;">· If You Have the Hardware</span></h3>
+            <h3>Qwen3.8 Flash Next <span style="color: var(--accent); font-size: 0.85rem; font-weight: 500;">· If You Have the Hardware</span></h3>
             <p>
               Our top local pick when you have a high-memory workstation or multi-GPU home box and want maximum capability offline.
             </p>
             <ul>
               <li><strong>Stronger multi-step reasoning:</strong> Handles bigger coding loops, tool chains, and reviews locally.</li>
               <li><strong>Multimodal capable:</strong> Reads images/screenshots alongside code and docs (and omni builds bring native voice-in closer to zero-pipeline).</li>
-              <li><strong>Live tonight:</strong> We're racing Flash Next vs. Qwen4 head-to-head on the exact same brief.</li>
+              <li><strong>Live tonight:</strong> We're racing Qwen3.8 Flash Next vs. Qwen4 35B-A3B head-to-head on the exact same brief.</li>
             </ul>
           </div>
         </div>
@@ -164,7 +164,7 @@
               <tr>
                 <th></th>
                 <th>Qwen4 35B-A3B</th>
-                <th>Flash Next</th>
+                <th>Qwen3.8 Flash Next</th>
               </tr>
             </thead>
             <tbody>
@@ -321,7 +321,7 @@
                 <div>
                   <h3 style="margin: 0;">Paste the Hardware-Aware Bootstrap Prompt</h3>
                   <p style="margin: 0.15rem 0 0; color: var(--text-muted); font-size: 0.93rem;">
-                    Antigravity checks your CPU, RAM, GPU, and disk, enforces the honest Qwen4 35B-A3B / Flash Next bar, picks the right quant, and sets up your track.
+                    Antigravity checks your CPU, RAM, GPU, and disk, enforces the honest Qwen4 35B-A3B / Qwen3.8 Flash Next bar, picks the right quant, and sets up your track.
                   </p>
                 </div>
               </div>
@@ -334,7 +334,7 @@
               </div>
               <pre id="bootstrap-prompt">Inspect my machine's OS, CPU/chip, total RAM, GPU/VRAM, and free disk space.
 Based on my exact hardware, help me set up the most capable AI agent I can realistically run:
-1. Check whether my machine can run Flash Next (if I have high memory/VRAM) or Qwen4 35B-A3B at usable speed — using Unsloth Studio or Strata (which streams sparse MoE experts across RAM/GPU/SSD for tight-memory Macs and PCs). If my hardware can't run a ~25B+ model well, tell me honestly and keep me on a cloud agent instead of a weak tiny model.
+1. Check whether my machine can run Qwen3.8 Flash Next (if I have high memory/VRAM) or Qwen4 35B-A3B at usable speed — using Unsloth Studio or Strata (which streams sparse MoE experts across RAM/GPU/SSD for tight-memory Macs and PCs). If my hardware can't run a ~25B+ model well, tell me honestly and keep me on a cloud agent instead of a weak tiny model.
 2. If local is feasible, install my chosen track:
    - Easy track: Unsloth Studio (auto-optimizes for Apple Silicon / NVIDIA / CPU and gives me a local web UI at http://127.0.0.1:8888) or Strata.
    - Advanced track: Unsloth Studio / Strata / llama.cpp serving a local OpenAI-compatible endpoint, connected to opencode or pi (for power-user config) talking to that same local model.
@@ -429,7 +429,7 @@ Based on my exact hardware, help me set up the most capable AI agent I can reali
     <section class="slide" id="live-build" data-slide-index="7">
       <div class="slide-inner">
         <div class="eyebrow teal">06 · Live Demo 1</div>
-        <h2>Live Build: Flash Next vs. Qwen4</h2>
+        <h2>Live Build: Qwen3.8 Flash Next vs. Qwen4 35B-A3B</h2>
         <p class="lead">
           Four tmux panes, one shared Relay, and the exact same brief — watching two local models race to build a talking <em>Council of AI Agents</em> webapp while frontier agents prep and review.
         </p>
@@ -439,7 +439,7 @@ Based on my exact hardware, help me set up the most capable AI agent I can reali
             <h3>The 4-Pane Flow</h3>
             <ul>
               <li><strong>Gemini + Claude (Frontier):</strong> talk over Relay, scaffold two clean Git repos, then debug &amp; review.</li>
-              <li><strong>Flash Next (Nebu · <code>:8101</code>) vs. Qwen4 (Logos · <code>:8102</code>):</strong> both get the exact same prompt and build in parallel.</li>
+              <li><strong>Qwen3.8 Flash Next (Nebu · <code>:8101</code>) vs. Qwen4 35B-A3B (Logos · <code>:8102</code>):</strong> both get the exact same prompt and build in parallel.</li>
               <li><strong>Cross-Review + Live Debate:</strong> compare both apps, have them review each other, then let the council debate out loud with TTS (plus a live frontier turn).</li>
             </ul>
           </div>

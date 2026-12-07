@@ -116,11 +116,11 @@
     pro: {
       heading: "32–64 GB+ Unified Mac or 16–24 GB+ VRAM GPU — Full-Speed Local Agent",
       summary:
-        "Plenty of fast memory for Qwen4 35B-A3B — and Flash Next on higher-memory rigs — with generous context windows. Local becomes your everyday default.",
+        "Plenty of fast memory for Qwen4 35B-A3B — and Qwen3.8 Flash Next on higher-memory rigs — with generous context windows. Local becomes your everyday default.",
       badge: "Recommended: Local by Default",
       badgeClass: "verdict-badge",
       specs: [
-        { label: "Inference Engine", value: "Unsloth Studio or llama.cpp running Qwen4 35B-A3B or Flash Next in high-quality quants." },
+        { label: "Inference Engine", value: "Unsloth Studio or llama.cpp running Qwen4 35B-A3B or Qwen3.8 Flash Next in high-quality quants." },
         { label: "Agent Harness", value: "opencode or pi in your terminal with full tool calling and fast tokens/sec." },
         { label: "Frontier Reserve", value: "Reach for cloud only on huge multi-file refactors or subtle architectural debugging." }
       ],
@@ -135,7 +135,7 @@
       badge: "Recommended: Local Server + Thin Clients",
       badgeClass: "verdict-badge",
       specs: [
-        { label: "Server (Home Box)", value: "Always-on Unsloth Studio / llama.cpp serving Flash Next or Qwen4 35B-A3B on your LAN." },
+        { label: "Server (Home Box)", value: "Always-on Unsloth Studio / llama.cpp serving Qwen3.8 Flash Next or Qwen4 35B-A3B on your LAN." },
         { label: "Clients (Any Laptop)", value: "Even an 8 GB MacBook Air runs opencode, pi, or the web UI at full desktop speed." },
         { label: "Security Boundary", value: "Bind to localhost + SSH port forwarding (or Tailscale) — never expose raw ports to the internet." }
       ],
