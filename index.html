@@ -158,6 +158,40 @@
           </div>
         </div>
 
+        <div class="table-wrap" style="margin-top: 1.25rem;">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Qwen4 35B-A3B</th>
+                <th>Flash Next</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Size &amp; Active</strong></td>
+                <td>35B total · ~3B active per word (sparse MoE)</td>
+                <td>Workstation-class larger MoE</td>
+              </tr>
+              <tr>
+                <td><strong>Hardware Needed</strong></td>
+                <td>16–24 GB unified Mac or 8–12 GB VRAM PC (MoE streaming)</td>
+                <td>High-memory desktop or multi-GPU home box</td>
+              </tr>
+              <tr>
+                <td><strong>Strengths</strong></td>
+                <td>Blazing fast generation, great for quick builds &amp; peer reviews</td>
+                <td>Stronger multi-step reasoning, debugging, and agentic resilience</td>
+              </tr>
+              <tr>
+                <td><strong>Best Role</strong></td>
+                <td>Everyday local floor for laptops &amp; mid-range rigs</td>
+                <td>Daily-driver local agent when you have the hardware</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="callout">
           <strong>Why big models fit now:</strong> Sparse <em>Mixture of Experts</em> wakes only a tiny slice of the model per word, and automatic compression ("quants") shrinks weights like JPEG quality — <strong>Antigravity, Unsloth Studio, and Strata</strong> pick the right size for your machine automatically.
         </div>
