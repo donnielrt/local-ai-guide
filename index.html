@@ -222,59 +222,59 @@
           Skip the leaderboard noise. Memory holds the model's <strong>total knowledge</strong>; the <strong>active slice</strong> controls speed. Here's how the real options stack up:
         </p>
 
-        <div class="model-viz" aria-label="Visual comparison of model size, active parameters, and agent capability">
+        <div class="model-viz" aria-label="Visual comparison of Artificial Analysis Intelligence Index v5 scores versus model size and hardware">
           <div class="model-viz-legend">
-            <span><i class="swatch total"></i> Total knowledge (RAM / VRAM)</span>
-            <span><i class="swatch active"></i> Active per word (determines speed)</span>
-          </div>
-
-          <div class="model-bar-row">
-            <div class="model-bar-label">
-              <strong>Small Local (&lt;14B)</strong>
-              <span>Chat &amp; voice only · weak at coding loops</span>
-            </div>
-            <div class="model-bar-track">
-              <div class="model-bar-total" style="width: 18%; background: rgba(148, 163, 184, 0.35);">
-                <div class="model-bar-active" style="width: 100%; background: #94a3b8;"></div>
-              </div>
-              <span class="model-bar-tag">8 GB laptops · not a coding agent</span>
-            </div>
+            <span><i class="swatch active"></i> <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis Intelligence Index (v5)</a> · score out of ~65</span>
+            <span><i class="swatch total"></i> Local open-weights vs. giant open vs. frontier cloud</span>
           </div>
 
           <div class="model-bar-row">
             <div class="model-bar-label">
               <strong>Qwen4 35B-A3B</strong>
-              <span>Everyday coding floor · blazing fast</span>
+              <span>Open · 35B total / 3B active</span>
             </div>
             <div class="model-bar-track">
-              <div class="model-bar-total" style="width: 44%;">
-                <div class="model-bar-active" style="width: 14%;"></div>
+              <div class="model-bar-total" style="width: 39%;">
+                <div class="model-bar-active" style="width: 100%;"></div>
               </div>
-              <span class="model-bar-tag">35B total · 3B active · 24 GB+ Mac or GPU + 32 GB RAM</span>
+              <span class="model-bar-tag"><strong>AA ~25</strong> · 24 GB+ Mac or GPU + 32 GB RAM</span>
             </div>
           </div>
 
           <div class="model-bar-row">
             <div class="model-bar-label">
               <strong>Qwen3.8 Flash Next</strong>
-              <span>Daily-driver local · deeper reasoning</span>
+              <span>Open · workstation MoE</span>
             </div>
             <div class="model-bar-track">
-              <div class="model-bar-total accent" style="width: 72%;">
-                <div class="model-bar-active accent" style="width: 16%;"></div>
+              <div class="model-bar-total accent" style="width: 45%;">
+                <div class="model-bar-active accent" style="width: 100%;"></div>
               </div>
-              <span class="model-bar-tag">Workstation MoE · high RAM / multi-GPU</span>
+              <span class="model-bar-tag"><strong>AA ~28–29</strong> · high-RAM / multi-GPU home box</span>
             </div>
           </div>
 
           <div class="model-bar-row">
             <div class="model-bar-label">
-              <strong>Frontier Cloud</strong>
-              <span>Gemini · Claude · Codex (the hard 10%)</span>
+              <strong>DeepSeek V4 / GLM-5</strong>
+              <span>Open · giant cluster MoE</span>
             </div>
             <div class="model-bar-track">
-              <div class="model-bar-total cloud" style="width: 100%;"></div>
-              <span class="model-bar-tag">Datacenter scale · subtle architecture</span>
+              <div class="model-bar-total" style="width: 50%; background: rgba(148, 163, 184, 0.25); border-color: rgba(148, 163, 184, 0.55);">
+                <div class="model-bar-active" style="width: 100%; background: #94a3b8;"></div>
+              </div>
+              <span class="model-bar-tag"><strong>AA ~32</strong> · server-rack weights (only +3–4 pts)</span>
+            </div>
+          </div>
+
+          <div class="model-bar-row">
+            <div class="model-bar-label">
+              <strong>Gemini 4 · Opus 5.5 · GPT-6.2</strong>
+              <span>Frontier cloud (max effort)</span>
+            </div>
+            <div class="model-bar-track">
+              <div class="model-bar-total cloud" style="width: 96%;"></div>
+              <span class="model-bar-tag"><strong>AA ~55–62</strong> · the hard 10% (cloud API)</span>
             </div>
           </div>
         </div>
