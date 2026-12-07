@@ -1009,3 +1009,130 @@ footer {
   justify-content: center;
   gap: 0.75rem;
 }
+
+/* Chatbot vs Agent SVG & Model Size Visualization */
+.viz-panel {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: var(--surface, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.agent-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.model-viz {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 16px;
+  background: var(--surface, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.model-viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.model-viz-legend .swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  vertical-align: -1px;
+  margin-right: 0.4rem;
+}
+
+.model-viz-legend .swatch.total {
+  background: rgba(45, 212, 191, 0.28);
+  border: 1px solid rgba(45, 212, 191, 0.6);
+}
+
+.model-viz-legend .swatch.active {
+  background: #2dd4bf;
+}
+
+.model-bar-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 230px) 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.model-bar-label strong {
+  display: block;
+  font-size: 0.96rem;
+}
+
+.model-bar-label span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.model-bar-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 30px;
+}
+
+.model-bar-total {
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(45, 212, 191, 0.22);
+  border: 1px solid rgba(45, 212, 191, 0.55);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.model-bar-total.accent {
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(139, 92, 246, 0.6);
+}
+
+.model-bar-total.cloud {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.35));
+  border-color: rgba(56, 189, 248, 0.65);
+  flex: 1;
+}
+
+.model-bar-active {
+  height: 100%;
+  background: #2dd4bf;
+  border-radius: 6px 0 0 6px;
+}
+
+.model-bar-active.accent {
+  background: #a78bfa;
+}
+
+.model-bar-tag {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .model-bar-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .model-bar-tag {
+    white-space: normal;
+  }
+}

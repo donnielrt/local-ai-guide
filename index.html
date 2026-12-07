@@ -16,6 +16,7 @@
 
     <nav class="nav-links" aria-label="Presentation sections">
       <a class="nav-link active" href="#intro">Intro</a>
+      <a class="nav-link" href="#why-local">Why Local</a>
       <a class="nav-link" href="#agents">Agents</a>
       <a class="nav-link" href="#models">Which Model</a>
       <a class="nav-link" href="#hardware">Hardware &amp; Stack</a>
@@ -27,7 +28,7 @@
     </nav>
 
     <div class="topbar-controls">
-      <span class="slide-counter" id="slideCounter">1 / 9</span>
+      <span class="slide-counter" id="slideCounter">1 / 10</span>
       <button type="button" class="btn-ghost" id="tvModeBtn" aria-pressed="false" title="Larger text for living-room TV (shortcut: T)">TV Size</button>
     </div>
   </header>
@@ -73,48 +74,136 @@
       </div>
     </section>
 
-    <!-- 2. CHATBOT VS AGENT -->
-    <section class="slide" id="agents" data-slide-index="2">
+    <!-- 2. WHY LOCAL? -->
+    <section class="slide" id="why-local" data-slide-index="2">
       <div class="slide-inner">
-        <div class="eyebrow teal">01 · The Mental Model</div>
-        <h2>Chatbot vs. Agent</h2>
+        <div class="eyebrow">01 · Why Bother?</div>
+        <h2>Why Run AI Locally?</h2>
         <p class="lead">
-          The biggest shift isn't smarter paragraphs — it's giving the model tools and a feedback loop so it can check its own work.
+          If you already pay $20/mo for ChatGPT, Claude, or Gemini, why run models on your own hardware? Four practical reasons — no ideology required.
         </p>
 
-        <div class="grid-2">
+        <div class="usecase-grid">
+          <div class="usecase-card">
+            <span class="usecase-icon" aria-hidden="true">🔒</span>
+            <h3>True Privacy</h3>
+            <p style="color: var(--text-muted); margin: 0.35rem 0 0;">
+              Taxes, medical notes, legal PDFs, journals, and work files stay on your disk. Nothing gets uploaded, logged, or trained on.
+            </p>
+          </div>
+
+          <div class="usecase-card">
+            <span class="usecase-icon" aria-hidden="true">♾️</span>
+            <h3>$0 Marginal Cost &amp; No Rate Limits</h3>
+            <p style="color: var(--text-muted); margin: 0.35rem 0 0;">
+              Agents burn way more tokens than chat. Run 200 build-and-fix loops overnight without watching a meter or hitting a 3-hour lockout.
+            </p>
+          </div>
+
+          <div class="usecase-card">
+            <span class="usecase-icon" aria-hidden="true">✈️</span>
+            <h3>Offline &amp; Always Yours</h3>
+            <p style="color: var(--text-muted); margin: 0.35rem 0 0;">
+              Works on a flight or during an outage. Nobody can silently change the model, raise prices, or deprecate your workflow next month.
+            </p>
+          </div>
+
+          <div class="usecase-card">
+            <span class="usecase-icon" aria-hidden="true">⚖️</span>
+            <h3>Not All-or-Nothing</h3>
+            <p style="color: var(--text-muted); margin: 0.35rem 0 0;">
+              Use local for the routine 90% and keep frontier cloud (Antigravity, Claude Code, Codex) for the hard 10%. Same tools, swappable engine.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top: 1.5rem;">
+          <strong>Common newbie myths:</strong>
+          <em>"Need a $4,000 GPU?"</em> No — unified-memory Macs &amp; MoE streaming changed the math. &nbsp;·&nbsp;
+          <em>"Need to code?"</em> No — Easy Track is a browser UI. &nbsp;·&nbsp;
+          <em>"Will it wreck my files?"</em> No — Git save points = 1-click undo.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CHATBOT VS AGENT -->
+    <section class="slide" id="agents" data-slide-index="3">
+      <div class="slide-inner">
+        <div class="eyebrow teal">02 · The Mental Model</div>
+        <h2>Chatbot vs. Agent</h2>
+        <p class="lead">
+          The biggest shift isn't smarter paragraphs — it's giving the model tools and a feedback loop so it can check and fix its own work.
+        </p>
+
+        <div class="viz-panel" aria-label="Visual comparison of Chatbot linear flow versus Agent feedback loop">
+          <svg viewBox="0 0 920 230" class="agent-svg" role="img" aria-labelledby="agentSvgTitle">
+            <title id="agentSvgTitle">Chatbot requires human copy-paste at every step; Agent runs an autonomous edit, test, and fix loop</title>
+            <defs>
+              <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+              </marker>
+              <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
+              </marker>
+            </defs>
+
+            <!-- Top Row: Chatbot -->
+            <text x="20" y="30" fill="#94a3b8" font-size="13" font-weight="700" letter-spacing="1">CHATBOT · YOU ARE THE GLUE</text>
+            <rect x="20" y="44" width="135" height="46" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+            <text x="87" y="72" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600">You: Prompt</text>
+            <line x1="155" y1="67" x2="205" y2="67" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrMuted)" />
+
+            <rect x="210" y="44" width="150" height="46" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+            <text x="285" y="72" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600">AI: Text Answer</text>
+            <line x1="360" y1="67" x2="410" y2="67" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrMuted)" />
+
+            <rect x="415" y="44" width="195" height="46" rx="10" fill="#291d24" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="5 3" />
+            <text x="512" y="72" text-anchor="middle" fill="#fda4af" font-size="14" font-weight="600">You: Copy, Run, Hit Error</text>
+            <line x1="610" y1="67" x2="660" y2="67" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrMuted)" />
+
+            <rect x="665" y="44" width="235" height="46" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+            <text x="782" y="72" text-anchor="middle" fill="#cbd5e1" font-size="14" font-weight="600">You: Paste Error Back ↺</text>
+
+            <!-- Divider -->
+            <line x1="20" y1="114" x2="900" y2="114" stroke="#334155" stroke-width="1" stroke-dasharray="4 4" />
+
+            <!-- Bottom Row: Agent -->
+            <text x="20" y="140" fill="#2dd4bf" font-size="13" font-weight="700" letter-spacing="1">AGENT · TOOLS + SELF-CORRECTING LOOP</text>
+            <rect x="20" y="156" width="135" height="48" rx="10" fill="#0f2928" stroke="#2dd4bf" stroke-width="1.8" />
+            <text x="87" y="185" text-anchor="middle" fill="#ccfbf1" font-size="14" font-weight="700">You: Goal</text>
+            <line x1="155" y1="180" x2="205" y2="180" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrTeal)" />
+
+            <!-- Autonomous Loop Box -->
+            <rect x="210" y="146" width="465" height="68" rx="14" fill="rgba(45, 212, 191, 0.08)" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="6 4" />
+            <rect x="224" y="158" width="128" height="44" rx="9" fill="#0f2928" stroke="#2dd4bf" stroke-width="1.5" />
+            <text x="288" y="185" text-anchor="middle" fill="#f0fdfa" font-size="13.5" font-weight="600">Read / Edit</text>
+            <line x1="352" y1="180" x2="384" y2="180" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrTeal)" />
+
+            <rect x="388" y="158" width="124" height="44" rx="9" fill="#0f2928" stroke="#2dd4bf" stroke-width="1.5" />
+            <text x="450" y="185" text-anchor="middle" fill="#f0fdfa" font-size="13.5" font-weight="600">Run Tool</text>
+            <line x1="512" y1="180" x2="544" y2="180" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrTeal)" />
+
+            <rect x="548" y="158" width="114" height="44" rx="9" fill="#0f2928" stroke="#2dd4bf" stroke-width="1.5" />
+            <text x="605" y="185" text-anchor="middle" fill="#f0fdfa" font-size="13.5" font-weight="600">Check / Fix</text>
+
+            <!-- Loopback arrow -->
+            <path d="M 605 202 C 605 224, 288 224, 288 205" fill="none" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#arrTeal)" />
+
+            <line x1="675" y1="180" x2="725" y2="180" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrTeal)" />
+            <rect x="730" y="156" width="170" height="48" rx="10" fill="#13332a" stroke="#34d399" stroke-width="2" />
+            <text x="815" y="185" text-anchor="middle" fill="#d1fae5" font-size="14" font-weight="700">✓ Verified Result</text>
+          </svg>
+        </div>
+
+        <div class="grid-2" style="margin-top: 1.25rem;">
           <div class="card subtle">
             <h3>Chatbot (One-Shot)</h3>
-            <p>You type a question, it writes text, and <strong>you</strong> do the work of copying, running, fixing errors, and pasting back.</p>
-            <div class="flow-steps" aria-label="Chatbot flow">
-              <span class="flow-node">Prompt</span>
-              <span class="flow-arrow">→</span>
-              <span class="flow-node">Text Answer</span>
-              <span class="flow-arrow">→</span>
-              <span class="flow-node">You Copy &amp; Paste</span>
-            </div>
-            <ul>
-              <li>Great for brainstorming, quick explanations, and drafting.</li>
-              <li>Stops the moment something needs a file, command, or test.</li>
-            </ul>
+            <p>Great for brainstorming, quick explanations, and drafting — stops the moment something needs a file, command, or test.</p>
           </div>
 
           <div class="card teal-top">
             <h3>Agent (Tools + Feedback Loop)</h3>
-            <p>You give a clear goal. The agent reads files, makes edits, runs a check, reads the error, and fixes itself until it passes.</p>
-            <div class="flow-steps" aria-label="Agent feedback loop">
-              <span class="flow-node highlight">Goal</span>
-              <span class="flow-arrow">→</span>
-              <span class="flow-node highlight">Edit / Run Tool</span>
-              <span class="flow-arrow">→</span>
-              <span class="flow-node highlight">Read Error</span>
-              <span class="flow-arrow">↻</span>
-              <span class="flow-node highlight">Verified</span>
-            </div>
-            <ul>
-              <li>Works best with a <strong>clear goal</strong> and a <strong>way to verify</strong> the result.</li>
-              <li>Small slices beat giant vague requests every time.</li>
-            </ul>
+            <p>Works best with a <strong>clear goal</strong> and a <strong>way to verify</strong> the result. Small slices beat giant vague requests every time.</p>
           </div>
         </div>
 
@@ -124,85 +213,100 @@
       </div>
     </section>
 
-    <!-- 3. WHICH MODEL SHOULD I RUN? -->
-    <section class="slide" id="models" data-slide-index="3">
+    <!-- 4. WHICH MODEL SHOULD I RUN? -->
+    <section class="slide" id="models" data-slide-index="4">
       <div class="slide-inner">
-        <div class="eyebrow">02 · Model Picks</div>
+        <div class="eyebrow">03 · Model Picks</div>
         <h2>Which Model Should I Run?</h2>
         <p class="lead">
-          Skip the leaderboard noise. For real local agents today, two models stand out — plus more Qwen4 sizes likely dropping soon.
+          Skip the leaderboard noise. Memory holds the model's <strong>total knowledge</strong>; the <strong>active slice</strong> controls speed. Here's how the real options stack up:
         </p>
 
-        <div class="grid-2">
+        <div class="model-viz" aria-label="Visual comparison of model size, active parameters, and agent capability">
+          <div class="model-viz-legend">
+            <span><i class="swatch total"></i> Total knowledge (RAM / VRAM)</span>
+            <span><i class="swatch active"></i> Active per word (determines speed)</span>
+          </div>
+
+          <div class="model-bar-row">
+            <div class="model-bar-label">
+              <strong>Small Local (&lt;14B)</strong>
+              <span>Chat &amp; voice only · weak at coding loops</span>
+            </div>
+            <div class="model-bar-track">
+              <div class="model-bar-total" style="width: 18%; background: rgba(148, 163, 184, 0.35);">
+                <div class="model-bar-active" style="width: 100%; background: #94a3b8;"></div>
+              </div>
+              <span class="model-bar-tag">8 GB laptops · not a coding agent</span>
+            </div>
+          </div>
+
+          <div class="model-bar-row">
+            <div class="model-bar-label">
+              <strong>Qwen4 35B-A3B</strong>
+              <span>Everyday coding floor · blazing fast</span>
+            </div>
+            <div class="model-bar-track">
+              <div class="model-bar-total" style="width: 44%;">
+                <div class="model-bar-active" style="width: 14%;"></div>
+              </div>
+              <span class="model-bar-tag">35B total · 3B active · 16–24 GB+</span>
+            </div>
+          </div>
+
+          <div class="model-bar-row">
+            <div class="model-bar-label">
+              <strong>Qwen3.8 Flash Next</strong>
+              <span>Daily-driver local · deeper reasoning</span>
+            </div>
+            <div class="model-bar-track">
+              <div class="model-bar-total accent" style="width: 72%;">
+                <div class="model-bar-active accent" style="width: 16%;"></div>
+              </div>
+              <span class="model-bar-tag">Workstation MoE · high RAM / multi-GPU</span>
+            </div>
+          </div>
+
+          <div class="model-bar-row">
+            <div class="model-bar-label">
+              <strong>Frontier Cloud</strong>
+              <span>Gemini · Claude · Codex (the hard 10%)</span>
+            </div>
+            <div class="model-bar-track">
+              <div class="model-bar-total cloud" style="width: 100%;"></div>
+              <span class="model-bar-tag">Datacenter scale · subtle architecture</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 1.25rem;">
           <div class="card teal-top">
             <h3>Qwen4 35B-A3B <span style="color: var(--teal); font-size: 0.85rem; font-weight: 500;">· Everyday Sweet Spot</span></h3>
-            <p>
-              Our recommended floor for real local coding and tool-calling agents — fits on 16–24 GB+ Macs and mid-range GPUs without crawling.
-            </p>
             <ul>
-              <li><strong>Fast on normal hardware:</strong> 35B parameters of knowledge, only ~3B active per word.</li>
-              <li><strong>Multimodal &amp; omnimodal:</strong> Vision (screenshots, PDFs, diagrams) and emerging native audio-in support where the server loads it.</li>
-              <li><strong>Watch this space:</strong> More Qwen4 model sizes are likely dropping soon.</li>
+              <li><strong>Fits normal hardware:</strong> 16–24 GB+ Macs and 8–12 GB VRAM PCs via MoE streaming.</li>
+              <li><strong>Multimodal &amp; omnimodal:</strong> Vision (screenshots, PDFs) and emerging native audio-in; more Qwen4 sizes dropping soon.</li>
             </ul>
           </div>
 
           <div class="card accent-top">
             <h3>Qwen3.8 Flash Next <span style="color: var(--accent); font-size: 0.85rem; font-weight: 500;">· If You Have the Hardware</span></h3>
-            <p>
-              Our top local pick when you have a high-memory workstation or multi-GPU home box and want maximum capability offline.
-            </p>
             <ul>
-              <li><strong>Stronger multi-step reasoning:</strong> Handles bigger coding loops, tool chains, and reviews locally.</li>
-              <li><strong>Multimodal capable:</strong> Reads images/screenshots alongside code and docs (and omni builds bring native voice-in closer to zero-pipeline).</li>
-              <li><strong>Live tonight:</strong> We're racing Qwen3.8 Flash Next vs. Qwen4 35B-A3B head-to-head on the exact same brief.</li>
+              <li><strong>Stronger agentic resilience:</strong> Pivots around errors, handles longer tool chains &amp; debugging locally.</li>
+              <li><strong>Live tonight:</strong> Racing Qwen3.8 Flash Next vs. Qwen4 35B-A3B head-to-head on the exact same brief.</li>
             </ul>
           </div>
         </div>
 
-        <div class="table-wrap" style="margin-top: 1.25rem;">
-          <table>
-            <thead>
-              <tr>
-                <th></th>
-                <th>Qwen4 35B-A3B</th>
-                <th>Qwen3.8 Flash Next</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Size &amp; Active</strong></td>
-                <td>35B total · ~3B active per word (sparse MoE)</td>
-                <td>Workstation-class larger MoE</td>
-              </tr>
-              <tr>
-                <td><strong>Hardware Needed</strong></td>
-                <td>16–24 GB unified Mac or 8–12 GB VRAM PC (MoE streaming)</td>
-                <td>High-memory desktop or multi-GPU home box</td>
-              </tr>
-              <tr>
-                <td><strong>Strengths</strong></td>
-                <td>Blazing fast generation, great for quick builds &amp; peer reviews</td>
-                <td>Stronger multi-step reasoning, debugging, and agentic resilience</td>
-              </tr>
-              <tr>
-                <td><strong>Best Role</strong></td>
-                <td>Everyday local floor for laptops &amp; mid-range rigs</td>
-                <td>Daily-driver local agent when you have the hardware</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
         <div class="callout">
-          <strong>Why big models fit now:</strong> Sparse <em>Mixture of Experts</em> wakes only a tiny slice of the model per word, and automatic compression ("quants") shrinks weights like JPEG quality — <strong>Antigravity, Unsloth Studio, and Strata</strong> pick the right size for your machine automatically.
+          <strong>Why big models fit now:</strong> Sparse <em>Mixture of Experts</em> wakes only a tiny slice per word, and automatic compression ("quants") shrinks weights like JPEG quality — <strong>Antigravity, Unsloth Studio, and Strata</strong> pick the right size automatically.
         </div>
       </div>
     </section>
 
-    <!-- 4. HARDWARE & STACK -->
-    <section class="slide" id="hardware" data-slide-index="4">
+    <!-- 5. HARDWARE & STACK -->
+    <section class="slide" id="hardware" data-slide-index="5">
       <div class="slide-inner">
-        <div class="eyebrow sky">03 · Hardware &amp; Stack</div>
+        <div class="eyebrow sky">04 · Hardware &amp; Stack</div>
         <h2>Your Hardware → Your Stack</h2>
         <p class="lead">
           Every setup has three swappable layers — <strong>Engine</strong> (OpenAI-compatible server), <strong>Harness</strong> (UI or terminal agent), and <strong>Guardrails</strong>. Pick your memory tier to see what to run:
@@ -270,10 +374,10 @@
       </div>
     </section>
 
-    <!-- 5. WEEKEND QUICKSTART -->
-    <section class="slide" id="quickstart" data-slide-index="5">
+    <!-- 6. WEEKEND QUICKSTART -->
+    <section class="slide" id="quickstart" data-slide-index="6">
       <div class="slide-inner">
-        <div class="eyebrow teal">04 · Weekend Quickstart (Mac &amp; Windows)</div>
+        <div class="eyebrow teal">05 · Weekend Quickstart (Mac &amp; Windows)</div>
         <h2>Set Up Your Own Stack in 3 Steps</h2>
         <p class="lead">
           Don't configure local AI by hand. Install <strong>Google Antigravity</strong> with the Google account you already have — or use <strong>Claude Code</strong> / <strong>Codex</strong> if you already subscribe to Claude or ChatGPT — paste one prompt, and let it configure everything for you.
@@ -388,10 +492,10 @@ Based on my exact hardware, help me set up the most capable AI agent I can reali
       </div>
     </section>
 
-    <!-- 6. SAFETY KIT -->
-    <section class="slide" id="safety" data-slide-index="6">
+    <!-- 7. SAFETY KIT -->
+    <section class="slide" id="safety" data-slide-index="7">
       <div class="slide-inner">
-        <div class="eyebrow sky">05 · Safety in 60 Seconds</div>
+        <div class="eyebrow sky">06 · Safety in 60 Seconds</div>
         <h2>Save Points, Sandbox &amp; House Rules</h2>
         <p class="lead">
           You don't need to be paranoid to be safe. Three simple habits protect your files without slowing you down.
@@ -426,10 +530,10 @@ Based on my exact hardware, help me set up the most capable AI agent I can reali
       </div>
     </section>
 
-    <!-- 7. LIVE BUILD -->
-    <section class="slide" id="live-build" data-slide-index="7">
+    <!-- 8. LIVE BUILD -->
+    <section class="slide" id="live-build" data-slide-index="8">
       <div class="slide-inner">
-        <div class="eyebrow teal">06 · Live Demo 1</div>
+        <div class="eyebrow teal">07 · Live Demo 1</div>
         <h2>Live Build: Qwen3.8 Flash Next vs. Qwen4 35B-A3B</h2>
         <p class="lead">
           Four tmux panes, one shared Relay, and the exact same brief — watching two local models race to build a talking <em>Council of AI Agents</em> webapp while frontier agents prep and review.
@@ -501,10 +605,10 @@ Build a zero-dependency Council of AI Agents webapp:
       </div>
     </section>
 
-    <!-- 8. GENERALS -->
-    <section class="slide" id="generals" data-slide-index="8">
+    <!-- 9. GENERALS -->
+    <section class="slide" id="generals" data-slide-index="9">
       <div class="slide-inner">
-        <div class="eyebrow">07 · Demo 2</div>
+        <div class="eyebrow">08 · Demo 2</div>
         <h2>Generals: Two Agents Playing Together</h2>
         <p class="lead">
           What happens when you split a real-time strategy game across two specialized AI agents — shown as a pre-recorded screencast.
@@ -528,10 +632,10 @@ Build a zero-dependency Council of AI Agents webapp:
       </div>
     </section>
 
-    <!-- 9. OPEN FLOOR + 7-MIN TIMER -->
-    <section class="slide" id="open-floor" data-slide-index="9">
+    <!-- 10. OPEN FLOOR + 7-MIN TIMER -->
+    <section class="slide" id="open-floor" data-slide-index="10">
       <div class="slide-inner">
-        <div class="eyebrow teal">08 · Open Floor · ~7 Min Each</div>
+        <div class="eyebrow teal">09 · Open Floor · ~7 Min Each</div>
         <h2>Show &amp; Tell — Your Turn</h2>
         <p class="lead">
           <em>"What I built, what surprised me, what broke."</em> Small wins, weird experiments, and non-coding projects all count.
