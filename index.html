@@ -17,17 +17,15 @@
     <nav class="nav-links" aria-label="Presentation sections">
       <a class="nav-link active" href="#intro">Intro</a>
       <a class="nav-link" href="#agents">Agents</a>
-      <a class="nav-link" href="#how-it-fits">MoE &amp; Quants</a>
-      <a class="nav-link" href="#layers">3 Layers</a>
-      <a class="nav-link" href="#tracks">Tracks &amp; Pairing</a>
-      <a class="nav-link" href="#hardware">Hardware Guide</a>
+      <a class="nav-link" href="#models">Which Model</a>
+      <a class="nav-link" href="#hardware">Hardware &amp; Stack</a>
       <a class="nav-link" href="#quickstart">Quickstart</a>
-      <a class="nav-link" href="#safety">Safety Kit</a>
+      <a class="nav-link" href="#safety">Safety</a>
       <a class="nav-link" href="#show-and-tell">Show &amp; Tell</a>
     </nav>
 
     <div class="topbar-controls">
-      <span class="slide-counter" id="slideCounter">1 / 9</span>
+      <span class="slide-counter" id="slideCounter">1 / 7</span>
       <button type="button" class="btn-ghost" id="tvModeBtn" aria-pressed="false" title="Larger text for living-room TV (shortcut: T)">TV Size</button>
     </div>
   </header>
@@ -43,7 +41,7 @@
         <div class="eyebrow">AI Meetup · Casual Evening &amp; Take-Home Guide</div>
         <h1 class="gradient-text">Local AI &amp; Agents,<br />Without the Hype</h1>
         <p class="lead">
-          What's actually real right now, how capable local agents work on normal hardware,
+          What's actually real right now, which local models are worth running,
           and a zero-manual-config path to set up your own stack this weekend.
         </p>
 
@@ -58,8 +56,8 @@
             <div class="meta-value">Local for the routine 90%, frontier for the hard 10%</div>
           </div>
           <div class="meta-pill-card">
-            <div class="meta-label">Capability Bar</div>
-            <div class="meta-value">Qwen4 35B-A3B class (~25B+ MoE) for real agents</div>
+            <div class="meta-label">Recommended Models</div>
+            <div class="meta-value">Flash Next (big rigs) · Qwen4 35B-A3B (everyday floor)</div>
           </div>
           <div class="meta-pill-card">
             <div class="meta-label">Take-Home Setup</div>
@@ -124,185 +122,70 @@
       </div>
     </section>
 
-    <!-- 3. MOE & QUANTS -->
-    <section class="slide" id="how-it-fits" data-slide-index="3">
+    <!-- 3. WHICH MODEL SHOULD I RUN? -->
+    <section class="slide" id="models" data-slide-index="3">
       <div class="slide-inner">
-        <div class="eyebrow">02 · Why It Fits on Normal Hardware</div>
-        <h2>Mixture of Experts &amp; Compressed Sizes</h2>
+        <div class="eyebrow">02 · Model Picks</div>
+        <h2>Which Model Should I Run?</h2>
         <p class="lead">
-          Two breakthroughs made strong local models practical on everyday laptops and desktops — no math required.
+          Skip the leaderboard noise. For real local agents today, two models stand out — plus more Qwen4 sizes likely dropping soon.
         </p>
 
         <div class="grid-2">
+          <div class="card teal-top">
+            <h3>Qwen4 35B-A3B <span style="color: var(--teal); font-size: 0.85rem; font-weight: 500;">· Everyday Sweet Spot</span></h3>
+            <p>
+              Our recommended floor for real local coding and tool-calling agents — fits on 16–24 GB+ Macs and mid-range GPUs without crawling.
+            </p>
+            <ul>
+              <li><strong>Fast on normal hardware:</strong> 35B parameters of knowledge, only ~3B active per word.</li>
+              <li><strong>Multimodal &amp; omnimodal:</strong> Vision (screenshots, PDFs, diagrams) and emerging native audio-in support where the server loads it.</li>
+              <li><strong>Watch this space:</strong> More Qwen4 model sizes are likely dropping soon.</li>
+            </ul>
+          </div>
+
           <div class="card accent-top">
-            <h3>Mixture of Experts (MoE)</h3>
+            <h3>Flash Next <span style="color: var(--accent); font-size: 0.85rem; font-weight: 500;">· If You Have the Hardware</span></h3>
             <p>
-              Instead of firing the entire brain for every single word, an MoE model wakes up only the small specialist slices it needs.
-            </p>
-            <div class="moe-grid" aria-hidden="true">
-              <div class="moe-cell"></div>
-              <div class="moe-cell active"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell active"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell active"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell"></div>
-              <div class="moe-cell"></div>
-            </div>
-            <div class="moe-caption">Qwen4 35B-A3B: 35B parameters of knowledge · ~3B active per word</div>
-            <ul>
-              <li><strong>Big-model knowledge</strong> in memory, <strong>small-model speed</strong> when generating.</li>
-              <li>Memory capacity (RAM / VRAM) is the main budget — not just raw GPU muscle.</li>
-            </ul>
-          </div>
-
-          <div class="card sky-top">
-            <h3>Quantization (Compressed Sizes)</h3>
-            <p>
-              Raw AI weights are huge, so models are compressed into smaller sizes — just like <strong>RAW photo vs. JPEG quality settings</strong>.
+              Our top local pick when you have a high-memory workstation or multi-GPU home box and want maximum capability offline.
             </p>
             <ul>
-              <li><strong>Smaller files</strong> fit more machines with only a tiny dip in quality.</li>
-              <li><strong>You never need to memorize quant names</strong> (<code>Q4_K_M</code>, <code>3-bit</code>, etc.).</li>
-              <li><strong>Antigravity</strong>, <strong>Unsloth Studio</strong>, and <strong>Strata</strong> inspect your hardware and pick the right size automatically.</li>
+              <li><strong>Stronger multi-step reasoning:</strong> Handles bigger coding loops, tool chains, and reviews locally.</li>
+              <li><strong>Multimodal capable:</strong> Reads images/screenshots alongside code and docs (and omni builds bring native voice-in closer to zero-pipeline).</li>
+              <li><strong>Live tonight:</strong> We're racing Flash Next vs. Qwen4 head-to-head on the exact same brief.</li>
             </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. THREE LAYERS -->
-    <section class="slide" id="layers" data-slide-index="4">
-      <div class="slide-inner">
-        <div class="eyebrow sky">03 · The Architecture</div>
-        <h2>Three Layers — Every One Is Swappable</h2>
-        <p class="lead">
-          Once you see these three chunks, every AI tool on the internet stops looking like magic and starts looking like Lego.
-        </p>
-
-        <div class="stack-list">
-          <div class="layer-row">
-            <div class="layer-badge">
-              <span class="layer-num">Layer 01</span>
-              <span class="layer-name" style="color: var(--accent);">Engine</span>
-            </div>
-            <div>
-              <p style="margin: 0; color: var(--text-muted);">
-                Your hardware (memory is the budget), model weights &amp; quant, and a local inference server exposing a standard <strong>OpenAI-compatible API</strong>.
-              </p>
-              <div class="layer-tags">
-                <span class="tag">Unsloth Studio</span>
-                <span class="tag">Strata (MoE streaming)</span>
-                <span class="tag">llama.cpp</span>
-                <span class="tag">MLX</span>
-                <span class="tag">Ollama</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="layer-row">
-            <div class="layer-badge">
-              <span class="layer-num">Layer 02</span>
-              <span class="layer-name" style="color: var(--teal);">Agent Harness</span>
-            </div>
-            <div>
-              <p style="margin: 0; color: var(--text-muted);">
-                The app that runs the feedback loop and connects the model to tools &amp; connectors (MCP: files, shell, email, calendar).
-              </p>
-              <div class="layer-tags">
-                <span class="tag">Unsloth Web UI</span>
-                <span class="tag">opencode</span>
-                <span class="tag">pi</span>
-                <span class="tag">Antigravity</span>
-                <span class="tag">Claude Code</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="layer-row">
-            <div class="layer-badge">
-              <span class="layer-num">Layer 03</span>
-              <span class="layer-name" style="color: var(--sky);">Brain &amp; Guardrails</span>
-            </div>
-            <div>
-              <p style="margin: 0; color: var(--text-muted);">
-                Plain-English house rules (<code>AGENTS.md</code>), notes &amp; long context (beats complex RAG for personal use), Git save points, sandbox, and approval prompts.
-              </p>
-              <div class="layer-tags">
-                <span class="tag">AGENTS.md</span>
-                <span class="tag">Git Save Points</span>
-                <span class="tag">Sandbox</span>
-                <span class="tag">Read-Only First</span>
-              </div>
-            </div>
           </div>
         </div>
 
         <div class="callout">
-          <strong>Why this matters:</strong> Change <em>one</em> base URL and your exact same agent harness switches between your local box and a frontier cloud model.
+          <strong>Why big models fit now:</strong> Sparse <em>Mixture of Experts</em> wakes only a tiny slice of the model per word, and automatic compression ("quants") shrinks weights like JPEG quality — <strong>Antigravity, Unsloth Studio, and Strata</strong> pick the right size for your machine automatically.
         </div>
       </div>
     </section>
 
-    <!-- 5. TWO TRACKS + PAIRING -->
-    <section class="slide" id="tracks" data-slide-index="5">
+    <!-- 4. HARDWARE & STACK -->
+    <section class="slide" id="hardware" data-slide-index="4">
       <div class="slide-inner">
-        <div class="eyebrow teal">04 · Local vs. Frontier</div>
-        <h2>Two Tracks, One Model — Plus Pairing</h2>
+        <div class="eyebrow sky">03 · Hardware &amp; Stack</div>
+        <h2>Your Hardware → Your Stack</h2>
         <p class="lead">
-          Local gets you ~90% of routine coding, scripts, summaries, and private docs at $0. Frontier still wins long multi-step plans and subtle debugging.
+          Every setup has three swappable layers — <strong>Engine</strong> (OpenAI-compatible server), <strong>Harness</strong> (UI or terminal agent), and <strong>Guardrails</strong>. Pick your memory tier to see what to run:
         </p>
 
-        <div class="grid-3">
-          <div class="card accent-top">
-            <h3>Easy Track</h3>
-            <p><strong>Unsloth Studio</strong> (or Strata)</p>
-            <ul>
-              <li>Local web UI at <code>http://127.0.0.1:8888</code> — zero terminal required.</li>
-              <li>Auto-optimizes for Apple Silicon, NVIDIA, or CPU.</li>
-              <li>Drop in PDFs, notes, or receipts completely offline.</li>
-            </ul>
+        <div class="grid-3" style="margin-bottom: 1.5rem;">
+          <div class="card subtle" style="padding: 1rem 1.15rem;">
+            <h3 style="font-size: 1rem; margin-bottom: 0.3rem;">Easy Track</h3>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);"><strong>Unsloth Studio</strong> (browser UI at <code>127.0.0.1:8888</code>) or <strong>Antigravity</strong> — zero terminal required.</p>
           </div>
-
-          <div class="card teal-top">
-            <h3>Advanced Track</h3>
-            <p><strong><code>opencode</code> &amp; <code>pi</code></strong></p>
-            <ul>
-              <li>Pointed at the <em>exact same</em> local OpenAI-compatible endpoint.</li>
-              <li>Real terminal coding agent with tool calls and live tokens/sec.</li>
-              <li><code>pi</code> adds deep customization, custom tools, and instant model switching.</li>
-            </ul>
+          <div class="card subtle" style="padding: 1rem 1.15rem;">
+            <h3 style="font-size: 1rem; margin-bottom: 0.3rem;">Advanced Track</h3>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);"><strong><code>opencode</code></strong> or <strong><code>pi</code></strong> pointed at the exact same local endpoint (swap one URL to go cloud).</p>
           </div>
-
-          <div class="card sky-top">
-            <h3>Markdown Relay Pairing</h3>
-            <p><strong>Local + Frontier via <code>handoff.md</code></strong></p>
-            <ul>
-              <li>Local agent writes the bulk code &amp; summarizes in <code>handoff.md</code>.</li>
-              <li>Frontier agent (Antigravity / Claude) reviews the diff and writes back.</li>
-              <li>A plain text file in your folder is the entire multi-agent protocol.</li>
-            </ul>
+          <div class="card subtle" style="padding: 1rem 1.15rem;">
+            <h3 style="font-size: 1rem; margin-bottom: 0.3rem;">Local + Frontier Pairing</h3>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--text-muted);">Local does the routine 90% at $0; frontier reviews the hard 10% via <code>handoff.md</code> or Relay.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 6. HARDWARE -> RECOMMENDATION -->
-    <section class="slide" id="hardware" data-slide-index="6">
-      <div class="slide-inner">
-        <div class="eyebrow">05 · Hardware Determines Our Recommendation</div>
-        <h2>What Should <em>Your</em> Machine Run?</h2>
-        <p class="lead">
-          Memory is the budget. Real coding agents start around the <strong>Qwen4 35B-A3B (~25B+ MoE)</strong> class — below that, a cloud agent beats a frustrating tiny local coder. Pick your hardware tier:
-        </p>
 
         <div class="tier-tabs" role="tablist" aria-label="Hardware tiers">
           <button type="button" class="tier-tab active" role="tab" aria-selected="true" data-tier="light">
@@ -328,7 +211,6 @@
         </div>
 
         <div class="tier-detail" id="tierDetail" role="tabpanel" aria-live="polite">
-          <!-- Populated dynamically by script.js, with default fallback below -->
           <div class="tier-detail-header">
             <div>
               <h3 id="tierHeading" style="margin: 0; font-size: 1.35rem;">8–12 GB RAM Laptop — Cloud Agent + Local Utilities</h3>
@@ -349,52 +231,13 @@
             </div>
           </div>
         </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Hardware Tier</th>
-                <th>Memory Budget</th>
-                <th>Primary Recommendation</th>
-                <th>Best Stack</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Thin Laptop</strong></td>
-                <td>8–12 GB RAM</td>
-                <td>Cloud agent for coding; local for voice &amp; light utilities</td>
-                <td><code>Antigravity</code> (cloud) or SSH to a home box</td>
-              </tr>
-              <tr>
-                <td><strong>Mid-Range</strong></td>
-                <td>16–24 GB Unified · 8–12 GB VRAM</td>
-                <td>Local Qwen4 35B-A3B via MoE streaming + cloud review</td>
-                <td><code>Strata</code> or <code>Unsloth Studio</code> + <code>opencode</code></td>
-              </tr>
-              <tr>
-                <td><strong>Pro / High VRAM</strong></td>
-                <td>32–64 GB+ Unified · 16–24 GB+ VRAM</td>
-                <td>Full-speed local coding agent by default</td>
-                <td><code>Unsloth Studio</code> / <code>llama.cpp</code> + <code>opencode</code> / <code>pi</code></td>
-              </tr>
-              <tr>
-                <td><strong>Home Server</strong></td>
-                <td>64–128 GB+ RAM or multi-GPU</td>
-                <td>Always-on local endpoint shared across all devices</td>
-                <td>Host on desktop · thin client on any laptop over LAN/SSH</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </section>
 
-    <!-- 7. WEEKEND QUICKSTART -->
-    <section class="slide" id="quickstart" data-slide-index="7">
+    <!-- 5. WEEKEND QUICKSTART -->
+    <section class="slide" id="quickstart" data-slide-index="5">
       <div class="slide-inner">
-        <div class="eyebrow teal">06 · Weekend Quickstart (Mac &amp; Windows)</div>
+        <div class="eyebrow teal">04 · Weekend Quickstart (Mac &amp; Windows)</div>
         <h2>Set Up Your Own Stack in 3 Steps</h2>
         <p class="lead">
           Don't configure local AI by hand. Install <strong>Google Antigravity</strong> with the Google account you already have, paste one prompt, and let it inspect your machine and configure everything for you.
@@ -443,7 +286,7 @@
                 <div>
                   <h3 style="margin: 0;">Paste the Hardware-Aware Bootstrap Prompt</h3>
                   <p style="margin: 0.15rem 0 0; color: var(--text-muted); font-size: 0.93rem;">
-                    Antigravity checks your CPU, RAM, GPU, and disk, enforces the honest ~25B+ bar, picks the right quant, and sets up your track.
+                    Antigravity checks your CPU, RAM, GPU, and disk, enforces the honest Qwen4 35B-A3B / Flash Next bar, picks the right quant, and sets up your track.
                   </p>
                 </div>
               </div>
@@ -456,7 +299,7 @@
               </div>
               <pre id="bootstrap-prompt">Inspect my machine's OS, CPU/chip, total RAM, GPU/VRAM, and free disk space.
 Based on my exact hardware, help me set up the most capable AI agent I can realistically run:
-1. Check whether my machine can run Qwen4 35B-A3B (or another ~25B+ model) at usable speed — using Unsloth Studio or Strata (which streams sparse MoE experts across RAM/GPU/SSD for tight-memory Macs and PCs). If my hardware can't run a ~25B+ model well, tell me honestly and keep me on a cloud agent instead of a weak tiny model.
+1. Check whether my machine can run Flash Next (if I have high memory/VRAM) or Qwen4 35B-A3B at usable speed — using Unsloth Studio or Strata (which streams sparse MoE experts across RAM/GPU/SSD for tight-memory Macs and PCs). If my hardware can't run a ~25B+ model well, tell me honestly and keep me on a cloud agent instead of a weak tiny model.
 2. If local is feasible, install my chosen track:
    - Easy track: Unsloth Studio (auto-optimizes for Apple Silicon / NVIDIA / CPU and gives me a local web UI at http://127.0.0.1:8888) or Strata.
    - Advanced track: Unsloth Studio / Strata / llama.cpp serving a local OpenAI-compatible endpoint, connected to opencode or pi (for power-user config) talking to that same local model.
@@ -509,10 +352,10 @@ Based on my exact hardware, help me set up the most capable AI agent I can reali
       </div>
     </section>
 
-    <!-- 8. SAFETY KIT -->
-    <section class="slide" id="safety" data-slide-index="8">
+    <!-- 6. SAFETY KIT -->
+    <section class="slide" id="safety" data-slide-index="6">
       <div class="slide-inner">
-        <div class="eyebrow sky">07 · Practical Safety Kit</div>
+        <div class="eyebrow sky">05 · Safety in 60 Seconds</div>
         <h2>Save Points, Sandbox &amp; House Rules</h2>
         <p class="lead">
           You don't need to be paranoid to be safe. Three simple habits protect your files without slowing you down.
@@ -541,80 +384,33 @@ Based on my exact hardware, help me set up the most capable AI agent I can reali
           </div>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Sandbox Level</th>
-                <th>Setup (Mac &amp; Windows)</th>
-                <th>Safety vs. Convenience</th>
-                <th>Best For</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. Built-in Sandbox + One Folder</strong><br /><span style="color: var(--teal); font-size: 0.82rem;">Recommended default</span></td>
-                <td>Keep projects in <code>~/ai-projects/</code> with your agent's built-in sandbox &amp; approvals on.</td>
-                <td>Highest convenience, solid everyday boundary.</td>
-                <td>90% of beginners &amp; personal projects</td>
-              </tr>
-              <tr>
-                <td><strong>2. Containers / WSL2</strong></td>
-                <td>OrbStack or Docker Desktop (Mac) · WSL2 + Dev Containers (Windows).</td>
-                <td>Strong isolation inside a disposable Linux box.</td>
-                <td>Coding projects &amp; unfamiliar packages</td>
-              </tr>
-              <tr>
-                <td><strong>3. Separate OS User or VM</strong></td>
-                <td>Dedicated macOS/Windows user, UTM (Mac), or Windows Sandbox.</td>
-                <td>Maximum isolation, slight file-transfer friction.</td>
-                <td>Untrusted downloads or broad automation</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="callout" style="margin-top: 1.5rem;">
+          <strong>Default sandbox for 90% of beginners:</strong> keep projects in one folder (<code>~/ai-projects/</code>) with your agent's built-in sandbox &amp; approvals on. Power users doing untrusted work can step up to Docker/WSL2 or a separate OS user/VM.
         </div>
       </div>
     </section>
 
-    <!-- 9. SHOW AND TELL -->
-    <section class="slide" id="show-and-tell" data-slide-index="9">
+    <!-- 7. SHOW AND TELL -->
+    <section class="slide" id="show-and-tell" data-slide-index="7">
       <div class="slide-inner">
-        <div class="eyebrow">08 · Show &amp; Tell</div>
-        <h2>Live Demos &amp; Open Floor</h2>
+        <div class="eyebrow">06 · Live Demos &amp; Show &amp; Tell</div>
+        <h2>See It Live — Then Open Floor</h2>
         <p class="lead">
-          A few real setups in action first — then the floor is yours. Small wins, weird experiments, and non-coding projects all count.
+          Two real setups in action first — then the floor is yours. Small wins, weird experiments, and non-coding projects all count.
         </p>
 
-        <div class="usecase-grid">
-          <div class="usecase-card">
-            <span class="usecase-icon" aria-hidden="true">🎮</span>
-            <h3>Generals: Two Agents Playing Together</h3>
-            <p style="color: var(--text-muted); margin: 0.35rem 0 0;">
-              <strong>Prime &amp; Macro</strong> coordinating strategy and execution in real time to play a game.
+        <div class="grid-2">
+          <div class="card teal-top">
+            <h3>⚔️ Live Build: Flash Next vs. Qwen4</h3>
+            <p>
+              Gemini &amp; Claude scaffold two clean repos over Relay; <strong>Flash Next (Nebu)</strong> and <strong>Qwen4 (Logos)</strong> race on the exact same brief to build a <em>Council of AI Agents</em> webapp, cross-review over Relay, and debate out loud with TTS.
             </p>
           </div>
 
-          <div class="usecase-card">
-            <span class="usecase-icon" aria-hidden="true">⚡</span>
-            <h3>Zero-to-App Live Build (<code>lpg</code>)</h3>
-            <p style="color: var(--text-muted); margin: 0.35rem 0 0;">
-              Spinning up a small demo project from scratch — prompt to running app, end to end.
-            </p>
-          </div>
-
-          <div class="usecase-card">
-            <span class="usecase-icon" aria-hidden="true">🖥️</span>
-            <h3>Sysadmin Assistant</h3>
-            <p style="color: var(--text-muted); margin: 0.35rem 0 0;">
-              Diagnosing real disk, container health, and logs — proposing commands and asking approval before touching anything.
-            </p>
-          </div>
-
-          <div class="usecase-card">
-            <span class="usecase-icon" aria-hidden="true">🤝</span>
-            <h3>Multi-Agent Crew Peek</h3>
-            <p style="color: var(--text-muted); margin: 0.35rem 0 0;">
-              The full-scale version of <code>handoff.md</code>: Claude and Gemini coordinating over a shared relay — how this meetup was planned.
+          <div class="card accent-top">
+            <h3>🎮 Generals: Two Agents Playing Together</h3>
+            <p>
+              <strong>Prime &amp; Macro</strong> coordinating strategy and execution in real time to play a game <em>(pre-recorded screencast)</em>.
             </p>
           </div>
         </div>
